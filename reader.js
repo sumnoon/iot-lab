@@ -2,7 +2,7 @@
 const StudyGuide=(()=>{
  const $=(s,node=document)=>node.querySelector(s);
  const badge=i=>i<7?'PDF topic '+(i+1):'Trainer lab '+(i-6);
- const lesson=i=>i<7?'index.html#lesson-'+(i+1):'trainer.html#'+chapters[i].id;
+ const lesson=i=>i<7?'class1.html#lesson-'+(i+1):'trainer.html#'+chapters[i].id;
  const book=i=>'handbook.html#'+chapters[i].id;
  const number=i=>String(i+1).padStart(2,'0');
  function article(i,standalone){
@@ -54,7 +54,7 @@ const StudyGuide=(()=>{
  function start(){
   const host=$('#handbook'),menu=$('#studyMenu');
   const option=(i,c)=>'<a href="#'+c.id+'"><span>'+number(i%7)+'</span>'+c.title+'</a>';
-  menu.innerHTML=chapters.map((c,i)=>(i%7===0?'<h2>'+(i?'Trainer labs':'PDF topics')+'</h2>':'')+option(i,c)).join('');
+  menu.innerHTML=chapters.map((c,i)=>(i%7===0?'<h2>'+(i?'Optional trainer labs':'Class 1 lessons')+'</h2>':'')+option(i,c)).join('');
   const select=$('#studySelect');
   chapters.forEach((c,i)=>select.add(new Option(badge(i)+' · '+c.title,c.id)));
   select.onchange=()=>location.hash=select.value;
@@ -66,7 +66,7 @@ const StudyGuide=(()=>{
    }
    host.innerHTML=article(i,true)+'<div class="study-neighbors">'+
     (i?'<a href="#'+chapters[i-1].id+'">← '+chapters[i-1].title+'</a>':'<a href="plan.html">Lesson plan</a>')+
-    (i+1<chapters.length?'<a href="#'+chapters[i+1].id+'">'+chapters[i+1].title+' →</a>':'<a href="index.html">Go to the course →</a>')+'</div>';
+    (i+1<chapters.length?'<a href="#'+chapters[i+1].id+'">'+chapters[i+1].title+' →</a>':'<a href="index.html">All classes →</a>')+'</div>';
    bind(host,i);window.scrollTo(0,0);
   }
   draw();window.addEventListener('hashchange',draw)

@@ -18,7 +18,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
   });
   const picture=async name=>{if(preview){await frame();await p.mouse.move(4,4);await p.screenshot({path:path.join(__dirname,'class2-'+name+'.png')})}};
   const fits=async()=>assert.deepEqual(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('.walk-slot,.study-flow,.c2-nav,.study-work,#reading,#bench,.walk-actions,.walk-stage')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.id||el.className||el.tagName)),[]);
-  await open('index.html');await click('.class-jump');await p.waitForSelector('#bench');
+  await open('class1.html');await click('.class-jump');await p.waitForSelector('#bench');
   await picture('preview');await click('#c2Map');assert.equal(await p.locator('#c2Outline a').count(),6);await p.keyboard.press('Escape');
   const ids=['farm','layers','registers','rtu','decode','tcp'];
   for(let i=0;i<6;i++){

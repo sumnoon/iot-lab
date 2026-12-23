@@ -7,7 +7,7 @@ function fail(e){process.exitCode=1;console.error(e)}
   const page=await browser.newPage({viewport:{width:1280,height:840},offline:true,hasTouch:true});
   page.setDefaultTimeout(5000);page.on('pageerror',fail);page.on('console',m=>{if(m.type()==='error')fail(m.text())});
   page.on('requestfailed',r=>fail(r.url()));page.on('request',r=>{if(/^https?:/.test(r.url()))fail(r.url())});
-  const app=pathToFileURL(path.join(__dirname,'index.html')).href+'#lesson-1/object-2/pin-';
+  const app=pathToFileURL(path.join(__dirname,'class1.html')).href+'#lesson-1/object-2/pin-';
   const wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
   const click=async q=>{await page.locator(q).click();await wait()},text=q=>page.locator(q).innerText();
   const pin=i=>'[data-header="'+i+'"]',port=(n,slot=0)=>'[data-port="'+slot+'-'+n+'"]';

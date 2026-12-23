@@ -8,7 +8,7 @@ function fail(e){failures.push(String(e));console.error(e);process.exitCode=1}
   const page=await browser.newPage({viewport:{width:1270,height:830},offline:true});
   page.setDefaultTimeout(6000);page.on('pageerror',fail);page.on('console',m=>{if(m.type()==='error')fail(m.text())});
   page.on('requestfailed',r=>fail(r.url()));page.on('request',r=>{if(/^https?:/.test(r.url()))fail(r.url())});
-  const app=pathToFileURL(path.join(__dirname,'index.html')).href;
+  const app=pathToFileURL(path.join(__dirname,'class1.html')).href;
   await page.goto(app+'#lesson-1/object-2');
   const el=s=>page.locator(s).first(), click=s=>el(s).click(), wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))));
   const go=async i=>{await click('[data-i="'+i+'"]');await wait()};

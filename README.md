@@ -6,6 +6,17 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 ![Interactive ESP32 with an LED, float switch and editable Arduino sketch](assets/preview.png)
 
+## Course structure
+
+[All classes](index.html) is the home page. Start with [Class 1](class1.html) for IoT foundations and continue to [Class 2](class2.html) for Modbus. There are 13 core lessons. The seven trainer labs in Class 1 are optional. The Class 1 handbook explains its seven core lessons and seven labs in depth. Class 2 has its own plan, six walkthroughs, practice and checks. Progress stays in the open lesson page.
+
+### Adding a class
+
+1. Create the new class page and give each lesson a stable hash route. Keep existing filenames and routes working.
+2. Append an entry to the ordered list in [catalog.js](catalog.js). Include title, page, summary and a lessons array of triples containing the lesson name, learning goal and hash. For example, a lesson might use `["Water flow", "Read a flow meter.", "#flow"]`.
+3. Optional fields include tip, theme, labs and resources. Each lab or resource uses a label and a URL. Register an optional 3D cover in [covers.js](covers.js) and reference its key in art. Omitting art gives a numbered cover.
+4. The home page computes class numbers, lesson counts, sequence and outlines from the catalog. Update any class-specific guidance and test the links with `node home-test.cjs`. Keep source handouts and private assets outside the public repository.
+
 ## Class 2 · Connecting Modbus devices to IoT platforms
 
 [Start Class 2](https://sumnoon.github.io/iot-lab/class2.html). Follow water measurements through a simulated hydroponic farm. Six chapters cover the farm, OSI layers, register tables, RTU framing and timing, the SUP-PH8001 reply, and Modbus TCP. Each includes four full-screen 3D steps, a local experiment and a retryable check. Open **Lesson plan & sources** for the page map. The original handouts are kept outside the public repository.
@@ -22,10 +33,10 @@ Select **Full screen** above the model to focus on one part at a time. Drag to r
 
 ## Start here
 
-1. [Cool a room](https://sumnoon.github.io/iot-lab/). Move the temperature past 30 °C and try disconnecting the simulated Internet.
+1. [Cool a room](https://sumnoon.github.io/iot-lab/class1.html). Move the temperature past 30 °C and try disconnecting the simulated Internet.
 2. Use the three numbered demonstrations in each topic, then choose **Your turn**. **Key words** explains unfamiliar terms. Each quick check gives feedback.
-3. [Wire an SHT31 sensor](https://sumnoon.github.io/iot-lab/index.html#lesson-1/object-2/pin-8/manual). Drag data, clock, power and ground leads to the board. Try disconnecting one.
-4. [Run a switch and LED sketch](https://sumnoon.github.io/iot-lab/index.html#lesson-1/object-2/sketch). Click **Run**, toggle the switch and change the condition in the editor.
+3. [Wire an SHT31 sensor](https://sumnoon.github.io/iot-lab/class1.html#lesson-1/object-2/pin-8/manual). Drag data, clock, power and ground leads to the board. Try disconnecting one.
+4. [Run a switch and LED sketch](https://sumnoon.github.io/iot-lab/class1.html#lesson-1/object-2/sketch). Click **Run**, toggle the switch and change the condition in the editor.
 
 ## Explore
 
@@ -59,6 +70,8 @@ node screen-test.cjs
 node screen-test.cjs --software
 node class2-test.cjs
 node class2-test.cjs --software
+node home-test.cjs
+node home-test.cjs --software
 node plan-test.cjs
 node trainer-test.cjs
 node pdf-3d-test.cjs

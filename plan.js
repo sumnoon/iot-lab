@@ -78,7 +78,7 @@ const extras=[
 ];
 const doc=document,home=doc.getElementById('planHome'),link=doc.getElementById('planLink');
 const host=home?-1:doc.getElementById('orbit')?1:0;
-const groups=[core,extras],path=(g,n)=>g?'trainer.html#'+ids[n]:'index.html#lesson-'+(n+1);
+const groups=[core,extras],path=(g,n)=>g?'trainer.html#'+ids[n]:'class1.html#lesson-'+(n+1);
 const mark=(g,n)=>g?ids[n]:'lesson-'+(n+1);
 const num=n=>String(n+1).padStart(2,'0');
 function build(){
@@ -92,10 +92,10 @@ function build(){
  let group=host===1?1:0,n=current;
  const selected=[0,0];selected[group]=n;
  shell.innerHTML=`<div class="plan">
- <div class="pl-head"><div><small>ITS 506 &nbsp; / &nbsp; WEEK 1</small><h1 id="planTitle">Lesson plan</h1></div>
+ <div class="pl-head"><div><small><a href="index.html">← All classes</a> &nbsp; / &nbsp; Class 1</small><h1 id="planTitle">Lesson plan</h1></div>
  <div class="pl-links"><a href="guide.html" target="_blank" rel="noopener">Notes &amp; sources ↗</a>${home?'':'<button class="pl-close" aria-label="Close lesson plan">×</button>'}</div></div>
  <p class="pl-intro"></p>
- <div class="pl-tabs"><button data-set="0">PDF lessons <span>7</span></button><button data-set="1">Trainer labs <span>7</span></button><span id="plScore"></span></div>
+ <div class="pl-tabs"><button data-set="0">Core lessons <span>7</span></button><button data-set="1">Optional labs <span>7</span></button><span id="plScore"></span></div>
  <a class="class-next" href="class2.html">Class 2 · Connecting Modbus devices to IoT platforms →</a>
  <div class="pl-layout"><div><div id="plMenu" role="group" aria-label="Choose a topic"></div><select aria-label="Choose a topic" id="plSelect"></select></div>
  <article id="plTopic" aria-live="polite"></article></div>
@@ -127,7 +127,7 @@ function build(){
    <details class="pl-reveal"><summary>${question}</summary><p>${answer}</p></details>
    <div class="pl-actions"><a class="pl-go" href="${path(group,n)}" ${here?'data-resume':home?'':'target="_blank" rel="noopener"'}>${verb} ${label} ${n+1} →</a>
    <div class="pl-pager"><button aria-label="Previous topic" data-dir="-1" ${n===0?'disabled':''}>‹</button><span>${n+1} / 7</span><button aria-label="Next topic" data-dir="1" ${n===6?'disabled':''}>›</button></div></div>
-   ${!trainer&&n===3?`<div class="pl-extra"><b>Extra practice</b><a href="index.html#lesson-1/object-2/pin-8/manual" target="_blank" rel="noopener">Wire the SHT31 ↗</a><a href="index.html#lesson-1/object-2/sketch" target="_blank" rel="noopener">Switch and LED sketch ↗</a></div>`:''}
+   ${!trainer&&n===3?`<div class="pl-extra"><b>Extra practice</b><a href="class1.html#lesson-1/object-2/pin-8/manual" target="_blank" rel="noopener">Wire the SHT31 ↗</a><a href="class1.html#lesson-1/object-2/sketch" target="_blank" rel="noopener">Switch and LED sketch ↗</a></div>`:''}
    <div class="pl-extra"><b>${trainer?'Related PDF lessons':'Optional trainer labs'}</b>${related.map(i=>'<button data-related="'+i+'">'+groups[1-group][i][0]+' →</button>').join('')}</div>`;
  }
  function readHash(){

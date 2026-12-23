@@ -123,3 +123,12 @@ a.class-jump:hover,.plan a.class-next:hover{background:#1e5049;color:white}
  .study-page a.class-jump,.study-page header:has(.class-jump) .btn{font-size:12px;padding:6px}
  .pdf-origin .class-jump,.origin .class-jump{font-size:12px;padding:4px 8px}
 }
+
+header .brand.home-link,.c2 header .brand.home-link,.study-page header .brand.home-link{font-size:16px;font-weight:600;letter-spacing:0;color:#badaff;text-decoration:none;white-space:nowrap}
+header .brand.home-link:hover{color:white;text-decoration:underline}
+header .brand.home-link svg{width:29px}
+@media(max-width:620px){
+ header .brand.home-link,.c2 header .brand.home-link,.study-page header .brand.home-link,header:has(#planLink) .brand.home-link{font-size:13px}
+ header .brand.home-link svg{display:none}
+ header:has(#planLink) .brand.home-link:before{content:"←"}
+}

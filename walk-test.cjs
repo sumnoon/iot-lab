@@ -79,7 +79,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
   }
   console.log('Verified '+count+' 3D actions, component labels, visual changes, feedback and resets in the handbook');
   for(let g=0;g<2;g++){
-   await open(g?'trainer.html':'index.html');
+   await open(g?'trainer.html':'class1.html');
    await page.setViewportSize({width:320,height:760});
    for(let j=0;j<7;j++){
     const i=j+7*g;

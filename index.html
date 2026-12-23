@@ -1,42 +1,43 @@
-<!DOCTYPE html>
-<html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
-<title>IoT Lab · Learn the Internet of Things in 3D</title>
-<meta name="description" content="Learn the Internet of Things from scratch. Explore sensors, wire an ESP32, try Arduino sketches and test network scenarios in interactive 3D models.">
-<meta property="og:title" content="IoT Lab · Learn the Internet of Things in 3D">
-<meta property="og:description" content="Hands-on lessons and 3D labs for beginners. No hardware or signup required.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sumnoon.github.io/iot-lab/">
-<meta property="og:image" content="https://sumnoon.github.io/iot-lab/assets/preview.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self'; script-src 'self'">
+<title>IoT Lab · All classes</title>
+<meta name="description" content="Learn the Internet of Things from scratch. Choose a class, explore interactive 3D models and try hands-on experiments in your browser.">
+<meta property="og:title" content="IoT Lab · Interactive classes">
+<meta property="og:description" content="Learn sensors, ESP32 and Modbus with guided 3D experiments. No hardware or sign-in needed.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="lesson.css">
-<link rel="stylesheet" href="inspect.css"><link rel="stylesheet" href="pdf-view.css">
-<link rel="stylesheet" href="reader.css"><script src="chapters.js" defer></script><link rel="stylesheet" href="walk.css"><script src="walk-steps.js" defer></script><script src="walk.js" defer></script><script src="reader.js" defer></script><script src="beginner.js" defer></script><script src="orbit.js" defer></script><script src="models.js" defer></script>
-<link rel="stylesheet" href="wiring.css"><script src="arduino.js" defer></script><script src="sketch.js" defer></script><script src="wiring.js" defer></script><script src="inspect.js" defer></script><script src="pdf-models.js" defer></script>
-<script src="pdf-view.js" defer></script><script src="lesson.js" defer></script>
-<link rel="stylesheet" href="dark.css"><link rel="stylesheet" href="plan.css"><script src="plan.js" defer></script><link rel="stylesheet" href="beginner.css"></head>
+<link rel="stylesheet" href="home.css">
+<script src="catalog.js" defer></script>
+<script src="home.js" defer></script>
+<script src="orbit.js" defer></script><script src="models.js" defer></script>
+<script src="pdf-models.js" defer></script><script src="class2-models.js" defer></script>
+<script src="covers.js" defer></script>
+</head>
 <body>
-<header><div class="brand"><svg width="38" height="40" viewBox="0 0 38 40" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 14v14l14 8 14-8V12L19 4 6 11m13 25V20L6 12m13 8 8-5"/><g fill="white"><circle cx="6" cy="12" r="3.6"/><circle cx="19" cy="20" r="3.6"/><circle cx="33" cy="28" r="3.6"/></g></svg>IoT Lab</div>
-<div class="course">ITS 506 <span>/</span> Week 1 <span>/</span> <strong>Core IoT foundations</strong></div>
-<a class="btn" id="planLink" href="plan.html#lesson-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Lesson plan</a>
-<a class="btn" id="source" target="_blank" rel="noopener" href="guide.html#matrix">Page notes</a></header>
-<div class="shell">
-<aside><div class="side">
-<div class="progress"><strong>Lesson progress</strong><span id="score"></span><progress aria-label="Checks passed" max="7" value="0"></progress></div>
-<nav aria-label="Lesson sections" id="nav"></nav>
-<a id="trainerLink" href="trainer.html" target="_blank" rel="noopener" aria-label="Open 3D trainer labs"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>3D trainer labs</a>
-<a class="quiet" id="guide" href="guide.html" target="_blank" rel="noopener">Notes &amp; outline</a><button class="quiet" id="restart">Restart lesson</button>
-</div></aside>
-<main><div class="wrap">
-<div class="pdf-origin"><b>PDF lesson</b><span id="originPages"></span><a class="class-jump" href="class2.html" aria-label="Class 2 · Modbus RTU and TCP">Class 2 →</a></div><div class="title"><h1 tabindex="-1"></h1><div class="pager"><button id="prev" aria-label="Previous lesson"></button><span id="counter"></span><button id="next" aria-label="Next lesson"></button></div></div>
-<p id="intro"></p>
-<div id="firstSteps"></div>
-<section class="lab" id="lab" aria-label="Interactive demonstration"></section>
-<div id="supplement"></div>
-<section class="quiz" aria-labelledby="question"><div class="quizHead"><strong id="qLabel"></strong><span id="checkStatus"></span></div><h2 id="question"></h2><div class="answers"></div><div id="feedback" role="status"></div></section>
-<footer><span id="pages"></span><button class="primary" id="continue"></button></footer>
-</div></main></div>
-<dialog><div id="modal"></div></dialog>
+<header><div class="bar">
+<a class="logo" href="index.html"><svg width="35" height="38" viewBox="0 0 38 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v14l14 8 14-8V12L19 4 6 11m13 25V20L6 12m13 8 8-5"/><g fill="#0b1424"><circle cx="6" cy="12" r="3.6"/><circle cx="19" cy="20" r="3.6"/><circle cx="33" cy="28" r="3.6"/></g></svg>IoT Lab</a>
+<span class="code">ITS 506</span>
+<a href="#structure" class="guide-link">How the course works <span aria-hidden="true">↓</span></a>
+</div></header>
+<main>
+<div class="intro"><div><h1>Choose a class</h1><p id="suggestion"></p></div>
+<span id="totals"></span></div>
+<div id="classes"></div>
+<noscript>Enable JavaScript for the interactive models. <a href="class1.html">Class 1</a> · <a href="class2.html">Class 2</a></noscript>
+<section id="structure" tabindex="-1">
+<h2>How the course works</h2>
+<p id="route"></p>
+<div class="explain">
+<div><h3>Classes &amp; lessons</h3><p>Each class covers a broad topic. Its numbered lessons break that topic into smaller ideas. Choose <b>View lessons</b> to jump to a specific idea.</p></div>
+<div><h3>Inside a lesson</h3><p>Try the 3D steps, change one thing and watch the result. Read the explanation, then try the quick check. You can retry as often as you like.</p></div>
+<div><h3>Optional practice</h3><p>Class 1 also has <a href="trainer.html">trainer labs</a>. The <a href="plan.html">lesson plan</a> and <a href="handbook.html">handbook</a> help you study the same topics. Class 2 includes its own plan and practice in each lesson.</p></div>
+</div>
+<p class="note">Everything runs in your browser. No hardware or sign-in is needed. Keep your lesson tab open to retain checks and experiments.</p>
+<a class="return" href="#classes">Back to classes ↑</a>
+</section>
+</main>
+<dialog aria-labelledby="outline-title" id="outline"><div class="top"><div><small id="outline-label"></small><h2 id="outline-title"></h2></div><button aria-label="Close lesson list" autofocus>×</button></div><div id="contents"></div></dialog>
 </body></html>

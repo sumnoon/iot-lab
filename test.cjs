@@ -16,7 +16,7 @@ const fail=e=>{failures.push(String(e));process.exitCode=1;console.error(e)};
  ctx.on('requestfailed',r=>fail('Failed resource '+r.url()));
  const page=await ctx.newPage();
  page.setDefaultTimeout(4000);
- const app=pathToFileURL(path.join(__dirname,'index.html')).href;
+ const app=pathToFileURL(path.join(__dirname,'class1.html')).href;
  const click=s=>page.locator(s).first().click(), txt=s=>page.locator(s).first().innerText();
  const go=i=>click('nav button:nth-child('+(i+1)+')');
  const mode=(i,selector='#mode')=>click(selector+' button:nth-child('+(i+1)+')');

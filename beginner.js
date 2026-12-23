@@ -178,8 +178,8 @@ function extraPractice(){
  return `<section class="first-code">
   <h3>Try your first program <small>Extra practice</small></h3>
   <p>These local simulations need no equipment. Both open in a separate tab.</p>
-  <ol><li><a href="index.html#lesson-1/object-2/pin-4/manual" target="_blank" rel="noopener">Wire a light ↗</a> Drag LED+ to pin 4, then GND to a ground pin marked G. The module includes the resistor. Open <b>Code</b> and press <b>Run</b>. Change both delays from 500 to 250 and run again. Does the light blink faster?</li>
-  <li><a href="index.html#lesson-1/object-2/sketch" target="_blank" rel="noopener">Try a switch ↗</a> Press <b>Run</b> and toggle the switch. The line with <code>if</code> asks a yes-or-no question. Change <code>== LOW</code> to <code>== HIGH</code> and run again. Which switch position lights the LED now?</li></ol>
+  <ol><li><a href="class1.html#lesson-1/object-2/pin-4/manual" target="_blank" rel="noopener">Wire a light ↗</a> Drag LED+ to pin 4, then GND to a ground pin marked G. The module includes the resistor. Open <b>Code</b> and press <b>Run</b>. Change both delays from 500 to 250 and run again. Does the light blink faster?</li>
+  <li><a href="class1.html#lesson-1/object-2/sketch" target="_blank" rel="noopener">Try a switch ↗</a> Press <b>Run</b> and toggle the switch. The line with <code>if</code> asks a yes-or-no question. Change <code>== LOW</code> to <code>== HIGH</code> and run again. Which switch position lights the LED now?</li></ol>
   <p>Escape hides the code. Press C on the board to bring it back. The editor simulates a limited set of Arduino instructions.</p></section>`
 }
 let endTask=()=>{};

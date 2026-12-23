@@ -30,7 +30,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
   await p.setViewportSize({width:375,height:800});await picture('mobile');
   await p.keyboard.press('Escape');await p.waitForSelector('.walk-playing',{state:'detached'});
   await p.click('.close-reading');
-  await open('index.html','#lesson-4');await p.click('.open-reading');await click('enter');await click('next');await picture('led');
+  await open('class1.html','#lesson-4');await p.click('.open-reading');await click('enter');await click('next');await picture('led');
   await p.setViewportSize({width:820,height:375});await picture('landscape');await click('exit');
   console.log('Exit, fallback and inline views tested');
   await p.emulateMedia({reducedMotion:'reduce'});

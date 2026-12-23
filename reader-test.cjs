@@ -8,7 +8,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
   page.setDefaultTimeout(5000);
   page.on('pageerror',fail);page.on('console',m=>{if(m.type()==='error')fail(m.text())});
   page.on('requestfailed',r=>fail(r.url()));page.on('request',r=>{if(/^https?:/.test(r.url()))fail(r.url())});
-  const base=pathToFileURL(path.join(__dirname,'index.html')).href;
+  const base=pathToFileURL(path.join(__dirname,'class1.html')).href;
   const url=file=>new URL(file,base).href;
   const click=async sel=>page.locator(sel).click();
   const ids=['architecture','sensors','actuators','arduino','http','mqtt','applications','rs485','modbus','opto','ignition','datacenter','proximity','network'];
@@ -20,7 +20,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
    assert.ok((await page.innerText('.study-text')).split(/\s+/).length>210);
    assert.equal(await page.locator('tbody tr').count()>=3,true);
    assert.ok(await page.locator('.study-flow span').count()>=4);
-   assert.equal(await page.getAttribute('.study-tail .primary','href'),i<7?'index.html#lesson-'+(i+1):'trainer.html#'+ids[i]);
+   assert.equal(await page.getAttribute('.study-tail .primary','href'),i<7?'class1.html#lesson-'+(i+1):'trainer.html#'+ids[i]);
    assert.ok(!await page.isVisible('#studyReason'));await click('.show-reason');assert.ok(await page.isVisible('#studyReason'));
    await fits();
    if(i===1&&process.argv.includes('--preview')){
@@ -38,7 +38,7 @@ const fail=e=>{console.error(e);process.exitCode=1};
   }
   console.log('All 14 chapters, examples, answers, model links and phone layouts verified');
   for(let g=0;g<2;g++){
-   await page.goto(url(g?'trainer.html':'index.html'));
+   await page.goto(url(g?'trainer.html':'class1.html'));
    for(let j=0;j<7;j++){
     const i=j+7*g;
     await click((g?'[data-lab="':'[data-i="')+j+'"]');

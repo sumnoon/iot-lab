@@ -118,7 +118,7 @@
   ${l.why.map(([title,p],j)=>'<section class="walk-section"><h3><span>0'+(j+1)+'</span>'+title+'</h3><p>'+p+'</p><button>Show in 3D ↑</button></section>').join('')}</div>
   <div class="study-work"><small>Extra practice · local simulation</small><h2>${l.lab}</h2><div id="bench"></div></div>
   <section class="study-reflect"><h3>Quick check</h3><p>${question}</p><div id="c2Choices">${options.map(o=>'<button>'+o+'</button>').join('')}</div><p id="c2Feedback" role="status"></p></section>
-  <div class="study-tail"><a href="${i?'#'+modbusLessons[i-1].id:'index.html'}">${i?'← Previous':'← Class 1'}</a>
+  <div class="study-tail"><a href="${i?'#'+modbusLessons[i-1].id:'class1.html'}">${i?'← Previous':'← Class 1'}</a>
   ${i<5?'<a class="btn primary" href="#'+modbusLessons[i+1].id+'">'+modbusLessons[i+1].short+' →</a>':'<button id="c2Review">Review Class 2</button>'}</div>
   <p class="c2-foot">Teaching models based on pages ${l.pages} of the Class 2 notes. All readings and connections are simulated locally.</p></article>`;
   Walkthrough.mount($('#c2Main'),14+i,l);labs[i]();

@@ -7,7 +7,7 @@ function fail(e){process.exitCode=1;console.error(e)}
   const page=await browser.newPage({viewport:{width:1280,height:840},offline:true,hasTouch:true});
   page.setDefaultTimeout(5000);page.on('pageerror',fail);page.on('console',m=>{if(m.type()==='error')fail(m.text())});
   page.on('requestfailed',r=>fail(r.url()));page.on('request',r=>{if(/^https?:/.test(r.url()))fail(r.url())});
-  const app=pathToFileURL(path.join(__dirname,'index.html')).href;
+  const app=pathToFileURL(path.join(__dirname,'class1.html')).href;
   const wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
   const click=async q=>{await page.locator(q).click();await wait()},text=q=>page.locator(q).innerText();
 
@@ -41,7 +41,7 @@ function fail(e){process.exitCode=1;console.error(e)}
   }
   console.log('Verified all 14 routes, topic actions, review answers, related practice and responsive plan');
   for(const g of [0,1]){
-   await page.goto(url(g?'trainer.html':'index.html'));await page.reload();await wait();
+   await page.goto(url(g?'trainer.html':'class1.html'));await page.reload();await wait();
    await click(g?'[data-answer="2"]':'[data-choice="1"]');
    await click('#planLink');assert.match(await text('#plScore'),/1 of 7/);
    assert.equal(await page.locator('[aria-label=Passed]').count()>=1,true);
