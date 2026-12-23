@@ -113,7 +113,7 @@ const courseModel=(()=>{
    const b=fns[i]===esp;
    part(names[i],'',[x,b?.83:fns[i]===gateway?.963:1.59,b?-.3:0],()=>{
     stand(x,b?2.12:2.38,b?2.998:1.966,index===i);
-    fns[i](x)
+    if(!i&&s.temperature!=null)probe(x,s.temperature);else fns[i](x)
    },index===i?blue:teal);
    if(i)path(xs[i-1]+1.08,x-1.08,.596,0,index===i-1?blue:dim)
   })
@@ -198,7 +198,7 @@ const courseModel=(()=>{
   spinGroup([x,.976,0],2,on*3,()=>box(x,.976,1.258,.254,.042,.035,orange));
   box(x,1.799,0,.712,.286,.746,ink,.045)
  }
- function actuators({i,v}){
+ function actuators({i,v,showDuty}){
   const f=i===1||i===4?v:v/100;
   part('Controller','The controller generates a logic signal or a reference. The power for a motor or coil comes from a suitable external circuit.',[-3.637,.79,0],()=>{stand(-3.637,2.15,3);esp(-3.637,0,!!v)});
   part(['PWM driver','Coil driver','VFD','Current output','Smart drive'][i],['The driver switches the fan supply. Duty cycle changes the average power. The spinning blades illustrate the trend, not a calibrated speed.','The transistor or relay stage switches a separate supply for the coil.','A variable frequency drive interprets an analogue command as a motor speed reference.','An analogue output stage produces a 4–20 mA position reference.','A smart drive receives a network command and can report status.'][i],[0,1.49,0],()=>{
@@ -209,7 +209,8 @@ const courseModel=(()=>{
     for(let x of [-.57,.57]){box(x,.615,.597,.524,.543,.502,blue,.053);screw(x,.896,.597,.131)}
     box(0,.778,-.235,1.43,.93,.849,ink,.044);
     fins(0,1.331,-.235,9,.153,.067,.318,.771,slate);
-    lamp(0,.422,.564,f?bright:dim,.084)
+    lamp(0,.422,.564,f?bright:dim,.084);
+    if(showDuty)for(let j=0;j<4;j++)box((j-1.5)*.33,1.08,.207,.26,.149,.044,j<4*f?bright:slate,.015)
    }
   },teal);
   part(['Fan','Solenoid valve','Motor','Valve position','Motor'][i],['Wider HIGH pulses leave the fan powered longer each cycle. Move the duty cycle toward zero to stop the illustrative rotor.','In this example, energising the coil opens the valve. The gate moves to reveal the flow path.','Speed depends on the drive settings and the load. The shaft marker illustrates motion.','The example maps 4 mA to closed and 20 mA to open. Try the midpoint.','The simulation assumes the drive acknowledges each command.'][i],[3.644,1.26,.6],()=>{
@@ -223,7 +224,7 @@ const courseModel=(()=>{
   });
   path(-2.659,-1.041,.488,0,f?blue:dim);path(1.02,2.402,.488,0,f?teal:dim)
  }
- function arduino({on}){
+ function arduino({on,closed}){
   chassis(0,0,8.4,3.72,ice);
   part('ESP32-S3','setup() configures the pin once. loop() repeats HIGH and LOW with a 500 ms delay after each change. The board model is schematic.',[-2.835,.946,-.265],()=>esp(-2.835,0,on,.606));
   part('GPIO 4','The text and explanation use GPIO 4. The listing declares 13. This corrected demonstration uses 4 throughout. Pin locations are illustrative.',[-2.08,.901,-.56],()=>{
@@ -242,7 +243,17 @@ const courseModel=(()=>{
   },red);
   part('GND','The cathode returns to ground to complete the LED circuit.',[.352,.563,.951],()=>{
    m.tube([[2.444,1.085,.391],[2.444,.511,.391],[2.444,.511,.95],[-1.556,.511,.95],[-1.824,.997,.95],[-2.09,.997,.95],[-2.09,.679,.95]],.057,black)
-  },slate)
+  },slate);
+  if(closed!=null)switchDemo(closed)
+ }
+ function switchDemo(closed){
+  part('Input switch','The input has a pull-up. Closing the switch connects it to ground.',[-.8,.925,.27],()=>{
+   box(-.8,.53,.23,1.25,.17,.61,slate,.044);
+   for(let x of [-1.22,-.38])rod([x,.55,.23],[x,.76,.23],.095,gold);
+   rod([-1.22,.79,.23],[-.38,closed?.79:1.23,.23],.075,orange);
+   m.tube([[-2.08,.67,.24],[-1.22,.67,.24]],.042,blue);
+   m.tube([[-.38,.67,.24],[-.38,.51,.95]],.042,black)
+  })
  }
  function networkClient(x){
   part('ESP32-S3','The ESP32-S3 uses Wi-Fi to communicate with a remote service. This simulation sends no traffic.',[x,.883,0],()=>{stand(x,2.14,3);esp(x)})

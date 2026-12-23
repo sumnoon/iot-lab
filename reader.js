@@ -11,8 +11,8 @@ const StudyGuide=(()=>{
   <div class="study-meta"><b>${badge(i)}</b> <span>${i>6?'Related ':''}PDF p${c.pages.length===1?'':'p'}. ${c.pages}</span></div>
   ${standalone?'<h1>'+c.title+'</h1>':''}
   <p class="study-lead">${c.lead}</p>
-  <div class="study-flow" aria-label="Follow the process">${c.flow.map((v,j)=>'<span>'+v+'</span>').join('<i aria-hidden="true">→</i>')}</div>
-  ${c.sections.map(([title,...paragraphs],j)=>`<section><h3><span>${number(j)}</span> ${title}</h3>${paragraphs.map(p=>'<p>'+p+'</p>').join('')}</section>`).join('')}
+  <div class="walk-slot"></div>
+  ${c.sections.map(([title,...paragraphs],j)=>`<section class="walk-section"><h3><span>${number(j)}</span> ${title}</h3><button data-demonstrate="${j}">Show in 3D ↑</button>${paragraphs.map(p=>'<p>'+p+'</p>').join('')}</section>`).join('')}
   <div class="study-work"><small>Worked example</small><table><caption>${caption}</caption><thead><tr>${cols.map(v=>'<th scope="col">'+v+'</th>').join('')}</tr></thead>
   <tbody>${rows.map(row=>'<tr>'+row.map((v,k)=>k?'<td data-key="'+cols[k]+'">'+v+'</td>':'<th scope="row">'+v+'</th>').join('')+'</tr>').join('')}</tbody></table></div>
   <section class="study-reflect"><h3>Check your reasoning</h3><p>${c.check[0]}</p>
@@ -22,7 +22,8 @@ const StudyGuide=(()=>{
   <a href="guide.html#page-${parseInt(c.pages)}" target="_blank" rel="noopener">Source notes ↗</a></div>
   </article>`
  }
- function bind(where){
+ function bind(where,i){
+  Walkthrough.mount(where,i);
   const button=$('.show-reason',where),reason=$('#studyReason',where);
   button.onclick=()=>{
    reason.hidden=!reason.hidden;
@@ -39,11 +40,12 @@ const StudyGuide=(()=>{
   const body=$('#studyBody',wrap),toggle=$('.open-reading',wrap);
   function show(on){
    if(on&&!body.firstElementChild){
-    body.innerHTML=article(i,false);bind(body);
+    body.innerHTML=article(i,false);bind(body,i);
     $('.close-reading',body).onclick=()=>{show(false);$('.fs-steps button').focus({preventScroll:true});where.scrollIntoView({block:'start'})}
    }
    body.hidden=!on;toggle.setAttribute('aria-expanded',on);
    $('span',toggle).textContent=on?'Close the explanation':'Read the full explanation';
+   if(!on)Walkthrough.pause();
    if(on)wrap.scrollIntoView({block:'start'})
   }
   toggle.onclick=()=>show(body.hidden);
@@ -65,7 +67,7 @@ const StudyGuide=(()=>{
    host.innerHTML=article(i,true)+'<div class="study-neighbors">'+
     (i?'<a href="#'+chapters[i-1].id+'">← '+chapters[i-1].title+'</a>':'<a href="plan.html">Lesson plan</a>')+
     (i+1<chapters.length?'<a href="#'+chapters[i+1].id+'">'+chapters[i+1].title+' →</a>':'<a href="index.html">Go to the course →</a>')+'</div>';
-   bind(host);window.scrollTo(0,0);
+   bind(host,i);window.scrollTo(0,0);
   }
   draw();window.addEventListener('hashchange',draw)
  }

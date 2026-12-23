@@ -1,0 +1,72 @@
+.walk-slot{background:#0d1b2c;border:1px solid #324763;border-radius:15px;overflow:hidden;margin:20px 0 26px;scroll-margin-top:10px;--gold:#ffd17e;container-type:inline-size}
+.walk-head,.walk-actions,.walk-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 17px}
+.walk-head{padding-bottom:0}
+.walk-count,.walk-tip{font-size:14px;color:#b7cce4}
+.walk-slot .study-flow{display:flex;flex-flow:row nowrap;gap:3px;margin:8px 12px 0}
+.walk-slot .study-flow button{flex:1;min-width:0;align-self:stretch;padding:9px 4px 11px;border:0;border-bottom:3px solid #29415b;border-radius:6px 6px 0 0;background:none;color:#bfd1e8;gap:6px;font-size:14px}
+.walk-slot .study-flow button:hover,.walk-slot .study-flow button[aria-current]{background:var(--soft);color:var(--guide);border-color:var(--guide)}
+.walk-slot .study-flow span{width:auto;flex:none;color:inherit;font-size:12px;line-height:20px;min-width:20px;border-radius:50%;padding:0;background:#213851}
+.walk-slot .study-flow [aria-current] span{background:var(--guide);color:#10253a}
+.walk-stage{position:relative;isolation:isolate;height:clamp(212px,34cqw,270px);background:radial-gradient(ellipse at center,#203653 0%,#101f32 66%,#0d1b2c 100%)}
+.walk-stage canvas,.walk-overlay{display:block;position:absolute;inset:0;width:100%;height:100%}
+.walk-stage canvas{touch-action:none;cursor:grab;outline-offset:-4px;filter:drop-shadow(0 12px 8px #06101e99)}
+.walk-stage canvas:active{cursor:grabbing}
+.walk-stage .walk-overlay{pointer-events:none;overflow:visible;fill:var(--gold)}
+.walk-ring,.walk-line{fill:none;stroke:var(--gold);stroke-width:1.8;filter:drop-shadow(0 1px 2px #101726)}
+.walk-ring{fill:#ffbe4e28}
+.walk-dot{stroke:#492f0f}
+.walk-badge text{font:700 13px 'Segoe UI',sans-serif;fill:#281c0d}
+.walk-signal{fill:white;stroke:#0ecebd;stroke-width:3;filter:drop-shadow(0 0 5px #15fff5)}
+.walk-camera{position:absolute;right:10px;bottom:6px;display:flex;gap:4px}
+.walk-camera button{width:34px;height:33px;background:#0b192cda;color:#c0d6ee;padding:0;border-color:#385373}
+.walk-status{padding:12px 17px 0;border-top:1px solid #263c54}
+.walk-value{font-size:18px;color:var(--gold);line-height:1.35;display:block}
+[data-phase=after] .walk-value{color:#81efd2}
+.study-text .walk-note{font-size:16px;line-height:1.5;margin:5px 0 0;min-height:3em;color:#d5e1ef}
+.walk-actions{display:grid;grid-template-columns:1fr 2fr 1fr}
+.walk-actions button{height:100%;min-height:43px}
+.walk-actions .walk-try{background:var(--guide);color:#0a1c30;border-color:var(--guide);font-size:15px}
+.walk-actions .walk-try:hover:not(:disabled){background:#deedff;color:#0a1c30}
+.walk-tip{padding-top:0}
+.walk-tip button,.walk-section button{border:none;background:none;font-size:14px;color:var(--guide);padding:4px}
+.walk-section{scroll-margin-top:16px}
+.walk-section h3{margin-bottom:4px}
+.walk-section.walk-related h3 span{color:#ffd17e}
+.walk-section button{padding-left:0}
+.walk-slot button:focus-visible{outline:2px solid white;outline-offset:-3px}
+@container (max-width:580px){
+ .walk-slot .study-flow{margin:6px 5px 0;gap:1px}
+ .walk-slot .study-flow button{flex-direction:column;font-size:12px;padding:5px 1px;gap:3px;justify-content:flex-start}
+ .walk-slot .study-flow span{min-width:16px;line-height:16px;font-size:11px}
+ .walk-head,.walk-actions,.walk-tip,.walk-status{padding-left:10px;padding-right:10px}
+ .walk-actions{gap:5px}
+ .walk-actions button{font-size:13px;padding:7px 4px}
+ .walk-status .walk-note{font-size:15px;min-height:4.5em}
+ .walk-value,.walk-head{font-size:16px}
+ .walk-count,.walk-tip,.walk-tip button{font-size:12px}
+ .walk-stage{height:205px}
+}
+@container (max-width:380px){
+ .walk-slot .study-flow button{font-size:11px;hyphens:auto}
+ .walk-slot .study-flow button:not([aria-current]){font-size:0;justify-content:center}
+ .walk-slot .study-flow button[aria-current]{flex:2.8;flex-direction:row;font-size:12px;justify-content:center}
+ .walk-slot .study-flow span{font-size:13px;line-height:22px;min-width:22px}
+ .walk-slot .study-flow button{min-height:40px;gap:0}
+ .walk-slot .study-flow button[aria-current] span{display:none}
+ .walk-tip{flex-wrap:wrap;gap:1px}
+ .walk-actions{grid-template-columns:1fr 1fr}
+ .walk-actions .walk-try{grid-column:1/-1;grid-row:1;font-size:15px}
+ .walk-actions button{min-height:39px}
+ .walk-stage{height:196px}
+}
+
+.walk-slot[data-phase=after] .walk-try{background:var(--soft);color:var(--guide);border-color:transparent}
+.walk-slot[data-phase=after] .walk-next{color:#0b2630;background:#83e5d0}
+.walk-slot[data-phase=after] .walk-next:hover{background:#bdf8e9}
+.walk-slot .walk-stage canvas{top:6%;height:93%}
+@container (max-width:520px){.walk-slot .walk-stage canvas{top:12%;height:75%}}
+.walk-overlay :is(.walk-dot,.walk-ring,.walk-badge){pointer-events:all;cursor:pointer}
+.walk-overlay .walk-badge text{pointer-events:none}
+.walk-overlay .walk-badge:hover rect{fill:#ffe4ac}
+.walk-stage svg.walk-overlay{z-index:1}
+.walk-slot .walk-camera{z-index:2}

@@ -6,6 +6,10 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 ![Interactive ESP32 with an LED, float switch and editable Arduino sketch](assets/preview.png)
 
+## Follow a reading in 3D
+
+Open [the handbook](https://sumnoon.github.io/iot-lab/handbook.html) or choose **Read the full explanation** inside any lesson. Each of the 14 chapters now has an interactive 3D demonstration. Across 62 steps, try the highlighted action, compare the result, then choose **Next**. Use **Reset step** to repeat. **Read why** jumps to the matching text and **Show in 3D** takes you back. These examples run separately from your lab wiring and code.
+
 ## Read at your own pace
 
 [Open the 14-chapter handbook](https://sumnoon.github.io/iot-lab/handbook.html). Each lesson and trainer lab also includes **Read the full explanation** beside the demonstration. Try the worked example and predict the answer before revealing the reasoning.
@@ -43,6 +47,8 @@ The browser tests use Node.js, Playwright and Chromium. In an environment with t
 node test.cjs
 node beginner-test.cjs
 node reader-test.cjs
+node walk-test.cjs
+node walk-test.cjs --software
 node plan-test.cjs
 node trainer-test.cjs
 node pdf-3d-test.cjs
