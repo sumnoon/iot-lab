@@ -6,7 +6,11 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 ![Interactive ESP32 with an LED, float switch and editable Arduino sketch](assets/preview.png)
 
-## Follow a reading in 3D
+## Class 2 · Connecting Modbus devices to IoT platforms
+
+[Start Class 2](https://sumnoon.github.io/iot-lab/class2.html). Follow water measurements through a simulated hydroponic farm. Six chapters cover the farm, OSI layers, register tables, RTU framing and timing, the SUP-PH8001 reply, and Modbus TCP. Each includes four full-screen 3D steps, a local experiment and a retryable check. Open **Lesson plan & sources** for the page map. The original handouts are kept outside the public repository.
+
+## Class 1 · Follow a reading in 3D
 
 Open [the handbook](https://sumnoon.github.io/iot-lab/handbook.html) or choose **Read the full explanation** inside any lesson. Each of the 14 chapters now has an interactive 3D demonstration. Across 62 steps, try the highlighted action, compare the result, then choose **Next**. Use **Reset step** to repeat. **Read why** jumps to the matching text and **Show in 3D** takes you back. These examples run separately from your lab wiring and code.
 
@@ -53,6 +57,8 @@ node walk-test.cjs
 node walk-test.cjs --software
 node screen-test.cjs
 node screen-test.cjs --software
+node class2-test.cjs
+node class2-test.cjs --software
 node plan-test.cjs
 node trainer-test.cjs
 node pdf-3d-test.cjs

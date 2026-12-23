@@ -1,0 +1,77 @@
+.c2{--guide:#86ead5;--soft:#123d3a;--muted:#adbfd6;--gold:#ffcf80}
+.c2 header{height:65px;gap:22px}
+.c2 header a:last-child{margin-left:auto}
+.c2 a{color:var(--guide);text-decoration:none}
+.c2 .brand{color:var(--ink)}
+.c2 header span{font-size:16px;font-weight:600}
+.c2 header span b{color:var(--muted);font-weight:400}
+.c2-layout{display:grid;grid-template-columns:254px minmax(0,1fr);max-width:1170px;padding:32px 28px 70px;gap:clamp(26px,5vw,70px);margin:auto}
+.c2-nav{position:sticky;top:16px;align-self:start;max-height:calc(100dvh - 32px);overflow:auto}
+.c2-title{font-size:21px;letter-spacing:-.4px;font-weight:650;line-height:1.32}
+.c2-mark{margin:18px 0;font-size:14px;color:var(--muted)}
+.c2 progress{width:100%;display:block;accent-color:var(--guide);margin-top:6px}
+#c2Menu a{display:flex;gap:12px;padding:11px 12px;border-radius:10px;align-items:baseline;color:#c4d6ef;line-height:1.35;margin:3px 0}
+#c2Menu a:hover,#c2Outline a:hover{background:#172840}
+#c2Menu a[aria-current]{color:var(--guide);background:var(--soft)}
+#c2Menu span{font:14px Consolas,monospace;opacity:.8}
+#c2Menu .passed span{font-size:0}
+#c2Menu .passed span:before{content:"✓";color:var(--guide);font-size:16px}
+#c2Menu b{font-size:15px;font-weight:600}
+#c2Menu small{display:block;color:#adbed5;font-size:13px;margin-top:4px}
+#c2Map{margin-top:18px;width:100%}
+#c2Select{display:none}
+#c2Main{min-width:0;margin:0;padding:0}
+.c2 .study-text{max-width:790px}
+.c2 h2{font-size:23px;line-height:1.32;margin:4px 0 13px}
+.c2 .walk-section{padding:18px 0;border-top:1px solid #2a3b51}
+.c2 .walk-section h3{margin:0;font-size:19px}
+.c2 .walk-section p{margin-bottom:1px}
+.c2 .walk-section button{padding-left:0}
+.c2 .study-work{margin-top:8px}
+.c2 .walk-slot .study-flow button{color:#c7d5e7}
+.c2 .walk-slot .study-flow button[aria-current]{color:var(--guide)}
+.c2 .study-tail a.primary{color:white}
+.c2-options,#c2Choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#c2Choices button{justify-content:flex-start;text-align:left}
+#c2Feedback.pass{color:var(--guide)}
+#c2Feedback.retry{color:var(--gold)}
+#bench label{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:15px;font-weight:600}
+#bench input[type=range]{flex:1;min-width:120px;height:32px;accent-color:var(--guide)}
+#bench label+label{margin-top:9px}
+#reading,#timing{margin-top:13px;border-left:3px solid #57cbb1;background:#0d1a2c;padding:13px 16px;font-size:16px;line-height:1.58}
+#reading p{margin-bottom:1px}
+#reading b{color:var(--guide)}
+.c2 .c2-bytes{display:block;padding:10px 12px;margin:10px 0;font:600 clamp(15px,2vw,19px)/1.6 Consolas,monospace;letter-spacing:.03em;color:var(--gold);background:#08101c}
+.c2 mark{background:#224977;color:#cde5ff;padding:2px 1px;box-decoration-break:clone}
+#bench .layer-row{display:grid;grid-template-columns:1.3fr 1fr .95fr;text-align:left;align-items:center;width:100%;gap:5px;margin:4px 0;padding:9px 13px;font-size:15px}
+.c2 #bench [aria-pressed=true],#c2Choices [aria-pressed=true]{background:#1c4851;color:var(--guide);border-color:#63baa9}
+.c2 .c2-foot{font-size:14px;color:var(--muted);margin-top:24px}
+#c2Plan{width:min(690px,94vw);padding:20px 26px;max-height:90dvh}
+#c2Plan p{margin:14px 0}
+.c2-close{float:right;margin-left:10px}
+.c2-close button{padding:4px 11px;font-size:20px}
+#c2Outline a{display:block;padding:11px;border-top:1px solid #30445e;color:#cee0f6}
+#c2Outline a b{color:var(--guide)}
+@media(max-width:925px){
+ .c2-layout{grid-template-columns:minmax(0,1fr);padding:18px;gap:21px}
+ .c2-nav{position:static;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;max-width:790px;margin:auto}
+ #c2Menu,.c2-title{display:none}
+ #c2Select{display:block;flex:1;min-width:164px}
+ #c2Map{width:auto;margin:0}
+ .c2-mark{display:flex;align-items:center;width:100%;gap:10px;margin:0;order:3;font-size:13px}
+ .c2 progress{flex:1;margin:0}
+}
+@media(max-width:590px){
+ .c2 header{height:57px;gap:15px;padding:0 14px;font-size:14px}
+ .c2 .brand{font-size:20px}
+ .c2 header span b{display:none}
+ .c2-layout{padding:14px 12px 40px}
+ #c2Map,#c2Select{padding:8px 6px;font-size:13px}
+ #bench .layer-row{font-size:13px;padding:9px 5px}
+ .c2 .study-work,.c2 .study-reflect{padding:14px}
+ .c2 .study-tail{gap:8px}
+ .c2 .study-tail a.primary{font-size:13px;padding:9px}
+ #reading,#timing{padding:10px 11px}
+ .c2 h2{font-size:21px}
+ .c2 #c2Plan{padding:14px}
+}

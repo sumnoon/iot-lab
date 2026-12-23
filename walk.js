@@ -21,10 +21,10 @@ const Walkthrough=(()=>{
    '<div hidden>'+Studio.dial+'</div><div class="walk-camera">'+Studio.button('minus','Zoom out')+Studio.button('plus','Zoom in')+Studio.button('reset','Reset view')+'</div>';
   cam=Studio.camera(stage,true)
  }
- function mount(host,i){
+ function mount(host,i,lesson=null){
   dismiss?.();pause();
   if(!stage)createStage();
-  const steps=walkSteps[i],root=host.querySelector('.walk-slot');
+  const steps=lesson?.steps??walkSteps[i],root=host.querySelector('.walk-slot');
   const $=s=>root.querySelector(s);
   const sections=[...host.querySelectorAll('.walk-section')];
   root.innerHTML=`<div class="walk-head"><strong>Try it in 3D</strong><span class="walk-count"></span><button class="walk-enter" type="button" aria-label="Full screen walkthrough">${Studio.svg(Studio.path.full)} Full screen</button></div>
@@ -41,7 +41,7 @@ const Walkthrough=(()=>{
   let index=0,done=false,mesh,selected;
   const theater=document.createElement('dialog');
   theater.className='walk-theater';
-  theater.setAttribute('aria-label',chapters[i].title+' walkthrough');
+  theater.setAttribute('aria-label',(lesson?.title??chapters[i].title)+' walkthrough');
   root.after(theater);
   const enter=$('.walk-enter'),exit=$('.walk-exit'),wide=$('.walk-wide');
   let overview=false,pose=null,travel=null,native=false;
@@ -144,7 +144,8 @@ const Walkthrough=(()=>{
   function show(k,applied=false,keep=false){
    pause();index=k;done=applied;
    const s=steps[k];
-   mesh=build(i,done?s.after:s.before);
+   const state=done?s.after:s.before;
+   mesh=lesson?lesson.model(state):build(i,state);
    selected=s.part;
    buttons.forEach((b,j)=>j===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
    sections.forEach((el,j)=>el.classList.toggle('walk-related',s.section===j));
@@ -167,7 +168,7 @@ const Walkthrough=(()=>{
     mesh.changed=true;
     const name=mesh.labels[part].name;
     root.dataset.part=name;
-    $('.walk-focus-heading span').textContent=(i<7?'PDF lesson':'Trainer lab')+' · Step '+(k+1)+' of '+steps.length;
+    $('.walk-focus-heading span').textContent=(lesson?.badge??(i<7?'PDF lesson':'Trainer lab'))+' · Step '+(k+1)+' of '+steps.length;
     $('.walk-focus-heading strong').textContent=name;
     text.textContent=name;
     cam.refresh()

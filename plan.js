@@ -96,6 +96,7 @@ function build(){
  <div class="pl-links"><a href="guide.html" target="_blank" rel="noopener">Notes &amp; sources ↗</a>${home?'':'<button class="pl-close" aria-label="Close lesson plan">×</button>'}</div></div>
  <p class="pl-intro"></p>
  <div class="pl-tabs"><button data-set="0">PDF lessons <span>7</span></button><button data-set="1">Trainer labs <span>7</span></button><span id="plScore"></span></div>
+ <a class="class-next" href="class2.html">Class 2 · Connecting Modbus devices to IoT platforms →</a>
  <div class="pl-layout"><div><div id="plMenu" role="group" aria-label="Choose a topic"></div><select aria-label="Choose a topic" id="plSelect"></select></div>
  <article id="plTopic" aria-live="polite"></article></div>
  <details class="pl-help"><summary>How do the 3D controls and checks work?</summary>

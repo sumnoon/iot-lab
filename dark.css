@@ -111,3 +111,15 @@ pre{background:#0b1423}
  :root{color-scheme:light;--ink:#102039;--muted:#30435a;--line:#b6c6da;--surface:white;--raised:#edf3fa;background:white;color:#102039}
  main a,#matrix td:last-child{color:#164789}
 }
+
+.pdf-origin,.origin{flex-wrap:wrap}
+a.class-jump,.study-page a.class-jump,.plan a.class-next{display:inline-flex;align-items:center;color:#8fe8d3;background:#103832;border:1px solid #285d58;border-radius:7px;font-size:14px;line-height:1.4;font-weight:600;text-decoration:none;padding:6px 12px}
+.pdf-origin .class-jump,.origin .class-jump{margin-left:auto}
+a.class-jump:hover,.plan a.class-next:hover{background:#1e5049;color:white}
+.plan a.class-next{margin-top:12px}
+@media(max-width:530px){
+ .study-page header:has(.class-jump) strong{display:none}
+ .study-page header:has(.class-jump){gap:7px}
+ .study-page a.class-jump,.study-page header:has(.class-jump) .btn{font-size:12px;padding:6px}
+ .pdf-origin .class-jump,.origin .class-jump{font-size:12px;padding:4px 8px}
+}
