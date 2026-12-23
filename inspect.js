@@ -47,9 +47,9 @@ const Studio=(()=>{
  }
  function camera(root,isolated){
   const find=q=>root.querySelector(q),canvas=find('canvas'),draw=makeRenderer(canvas),slider=find('.azimuth');
-  let mesh,view,yaw=0,tilt=26,zoom=1,dx=0,dy=0,basis=[0,26],frame=0,spin=null,drag=null,pan=false,last=0;
+  let mesh,view,visibleMesh,yaw=0,tilt=26,zoom=1,dx=0,dy=0,basis=[0,26],frame=0,spin=null,drag=null,pan=false,last=0;
   const touches=new Map();
-  const api={onGrip:null,onSelect:null,overlay:null,animate:null,onAction:null,
+  const api={onGrip:null,onSelect:null,framing:null,overlay:null,animate:null,onAction:null,
    set(obj,angles){mesh=obj;if(angles){basis=angles;cmd('reset')}else queue()},
    get angles(){return [yaw,tilt]},refresh:queue,stop(){spin=null;cancelAnimationFrame(frame);frame=0;touches.clear();drag=null;update()},
    stopSpin(){spin=null;update()},command:cmd};
@@ -89,11 +89,15 @@ const Studio=(()=>{
    const a=yaw*rad,b=tilt*rad,eye=[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],right=[Math.cos(a),0,-Math.sin(a)],up=cross(eye,right);
    const span=v=>{let r=.001;for(let p of mesh.hull)r=Math.max(r,Math.abs(dot(p,v)));return r};
    const pad=isolated?Math.max(18,h*.085):root.classList.contains('no-labels')?14:41;
-   const scale=Math.min((w*(isolated?.88:.94))/(2*span(right)),Math.max(40,h-2*pad)/(2*span(up)))*zoom;
-   const center=minus(mesh.center,plus(times(right,dx/scale),times(up,-dy/scale)));
+   const fit=Math.min((w*(isolated?.88:.94))/(2*span(right)),Math.max(40,h-2*pad)/(2*span(up)));
+   const target=api.framing?.({mesh,now,w,h,right,up,fit});
+   const scale=(target?.scale??fit)*zoom;
+   const center=minus(target?.center??mesh.center,plus(times(right,dx/scale),times(up,-dy/scale)));
    view={eye,right,up,scale:[scale*2/w,scale*2/h],center,pixels:scale};
    if(api.animate&&now-last>34){last=now;api.animate(now)}
-   draw(mesh,view);
+   visibleMesh=target?.detail||mesh;
+   if(visibleMesh!==mesh&&mesh.changed)visibleMesh.changed=true;
+   draw(visibleMesh,view);
    api.overlay?.(mesh,p=>[w/2+dot(minus(p,center),right)*scale,h/2-dot(minus(p,center),up)*scale],w,h);
    if(spin||(api.animate&&root.getBoundingClientRect().bottom>0&&root.getBoundingClientRect().top<innerHeight))queue()
   }
@@ -132,7 +136,7 @@ const Studio=(()=>{
    if(d?.grip){d.grip.end(e,d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>=4);return}
    if(!d||d.moved||d.pinch||!view||e.button!==0)return;
    const r=canvas.getBoundingClientRect();
-   const id=pick(mesh,view,(e.clientX-r.left-r.width/2)/view.pixels,(r.top+r.height/2-e.clientY)/view.pixels);
+   const id=pick(visibleMesh,view,(e.clientX-r.left-r.width/2)/view.pixels,(r.top+r.height/2-e.clientY)/view.pixels);
    api.onSelect?.(id,e)
   };
   new ResizeObserver(queue).observe(canvas);
