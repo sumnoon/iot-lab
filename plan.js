@@ -121,11 +121,11 @@ function build(){
   $('#plTopic').innerHTML=`
    <div class="pl-origin"><span>${trainer?'Trainer addition':'PDF lesson'} ${num(n)}</span> ${trainer?'Related PDF':'PDF'} ${pages.length===1?'p.':'pp.'} ${pages}</div>
    <h2>${title}</h2><p class="pl-goal">${FirstSteps.description(group,n)[1]}</p>
-   <p class="pl-next"><a target="_blank" rel="noopener" href="${StudyGuide.book(n+7*group)}">Read this chapter with worked examples ↗</a></p>
+   <p class="pl-next"><a target="_blank" rel="noopener" href="${StudyGuide.book(n+7*group)}">Open detailed handbook ↗</a></p>
    <p class="pl-next"><b>After the three demonstrations</b> · ${goal}</p>
    <ol>${steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
    <details class="pl-reveal"><summary>${question}</summary><p>${answer}</p></details>
-   <div class="pl-actions"><a class="pl-go" href="${path(group,n)}" ${here?'data-resume':home?'':'target="_blank" rel="noopener"'}>${verb} ${label} ${n+1} →</a>
+   <div class="pl-actions"><a class="pl-go" href="${path(group,n)}" ${here?'data-resume':home?'':'target="_blank" rel="noopener"'}>${verb} practice →</a>
    <div class="pl-pager"><button aria-label="Previous topic" data-dir="-1" ${n===0?'disabled':''}>‹</button><span>${n+1} / 7</span><button aria-label="Next topic" data-dir="1" ${n===6?'disabled':''}>›</button></div></div>
    ${!trainer&&n===3?`<div class="pl-extra"><b>Extra practice</b><a href="class1.html#lesson-1/object-2/pin-8/manual" target="_blank" rel="noopener">Wire the SHT31 ↗</a><a href="class1.html#lesson-1/object-2/sketch" target="_blank" rel="noopener">Switch and LED sketch ↗</a></div>`:''}
    <div class="pl-extra"><b>${trainer?'Related PDF lessons':'Optional trainer labs'}</b>${related.map(i=>'<button data-related="'+i+'">'+groups[1-group][i][0]+' →</button>').join('')}</div>`;

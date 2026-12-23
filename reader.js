@@ -8,7 +8,7 @@ const StudyGuide=(()=>{
  function article(i,standalone){
   const c=chapters[i], [caption,cols,rows]=c.worked;
   return `<article class="study-text ${i>6?'study-trainer':''}">
-  <div class="study-meta"><b>${badge(i)}</b> <span>${i>6?'Related ':''}PDF p${c.pages.length===1?'':'p'}. ${c.pages}</span></div>
+  <div class="study-meta"><b>${badge(i)}</b> <span>${i>6?'Related ':''}PDF p${c.pages.length===1?'':'p'}. ${c.pages}</span>${standalone?'<a class="practice-link" href="'+lesson(i)+'">Open practice →</a>':''}</div>
   ${standalone?'<h1>'+c.title+'</h1>':''}
   <p class="study-lead">${c.lead}</p>
   <div class="walk-slot"></div>
@@ -18,7 +18,7 @@ const StudyGuide=(()=>{
   <section class="study-reflect"><h3>Check your reasoning</h3><p>${c.check[0]}</p>
   <button class="show-reason" aria-expanded="false" aria-controls="studyReason">Show the explanation</button>
   <p id="studyReason" hidden>${c.check[1]}</p></section>
-  <div class="study-tail">${standalone?'<a class="btn primary" href="'+lesson(i)+'">Try it in 3D →</a>':'<button class="close-reading">Back to the demonstration ↑</button>'}
+  <div class="study-tail">${standalone?'<a class="btn primary" href="'+lesson(i)+'">Open practice →</a>':'<button class="close-reading">Back to the demonstration ↑</button>'}
   <a href="guide.html#page-${parseInt(c.pages)}" target="_blank" rel="noopener">Source notes ↗</a></div>
   </article>`
  }
@@ -35,8 +35,14 @@ const StudyGuide=(()=>{
  function mount(where,i){
   const wrap=document.createElement('div');
   wrap.className='inline-study';
-  wrap.innerHTML=`<div class="study-tools"><button aria-expanded="false" aria-controls="studyBody" class="open-reading"><svg width="18" height="18" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Read the full explanation</span></button><a href="${book(i)}" target="_blank" rel="noopener">Handbook ↗</a></div><div id="studyBody" hidden></div>`;
+  wrap.innerHTML=`<div class="study-tools"><button aria-expanded="false" aria-controls="studyBody" class="open-reading"><svg width="18" height="18" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span>Read the full explanation</span></button><a href="${book(i)}" target="_blank" rel="noopener">Detailed handbook ↗</a></div><div id="studyBody" hidden></div>`;
   where.append(wrap);
+  const origin=$('.pdf-origin,.origin');
+  if(origin){
+   let back=$('.back-book',origin);
+   if(!back){back=document.createElement('a');back.className='back-book';back.textContent='← Back to handbook';origin.prepend(back)}
+   back.href=book(i)
+  }
   const body=$('#studyBody',wrap),toggle=$('.open-reading',wrap);
   function show(on){
    if(on&&!body.firstElementChild){
@@ -60,13 +66,14 @@ const StudyGuide=(()=>{
   select.onchange=()=>location.hash=select.value;
   function draw(){
    const i=Math.max(0,chapters.findIndex(c=>'#'+c.id===location.hash));
-   select.selectedIndex=i;document.title=chapters[i].title+' · IoT handbook';
+   select.selectedIndex=i;document.title=chapters[i].title+' · Class 1 handbook';
+   $('#bookPlan').href='plan.html#'+(i<7?'lesson-'+(i+1):chapters[i].id);
    for(const [j,a] of [...menu.querySelectorAll('a')].entries()){
     if(i===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
    }
    host.innerHTML=article(i,true)+'<div class="study-neighbors">'+
     (i?'<a href="#'+chapters[i-1].id+'">← '+chapters[i-1].title+'</a>':'<a href="plan.html">Lesson plan</a>')+
-    (i+1<chapters.length?'<a href="#'+chapters[i+1].id+'">'+chapters[i+1].title+' →</a>':'<a href="index.html">All classes →</a>')+'</div>';
+    (i===6?'<a href="#rs485">Optional trainer labs</a><a href="class2.html">Class 2 handbook →</a>':i+1<chapters.length?'<a href="#'+chapters[i+1].id+'">'+chapters[i+1].title+' →</a>':'<a href="index.html">All classes →</a>')+'</div>';
    bind(host,i);window.scrollTo(0,0);
   }
   draw();window.addEventListener('hashchange',draw)

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Class 2 practice · Modbus simulator</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="modbus.css">
+<script defer src="orbit.js"></script><script defer src="models.js"></script>
+<script defer src="class2-models.js"></script><script defer src="class2-data.js"></script><script defer src="modbus-frame.js"></script>
+<script defer src="modbus-scene.js"></script><script defer src="modbus.js"></script>
+</head>
+<body>
+<header><a id="back" href="class2.html">← Back to handbook</a><b>Class 2 practice</b><a href="index.html">All classes</a></header>
+<main>
+<div class="heading"><h1>Modbus simulator</h1><a href="#tester" id="trainer">Trainer practical · 4 steps →</a><select id="mission" aria-label="Practice lesson"></select></div>
+<div class="layout">
+<section class="desk">
+<div id="scene">
+<div id="tools"><button id="switch" aria-pressed="false">View farm</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="home">Reset view</button><button id="focus" aria-pressed="false">Full screen</button></div>
+<div id="stage"><canvas aria-label="Rotatable controller and pH sensor"></canvas><svg id="lead" aria-hidden="true"><line/></svg><div id="pins"></div><span id="pulse" hidden></span></div>
+<div id="message" role="status"></div>
+</div>
+<div id="dashboard" aria-label="Latest result"></div><div class="tools"><button id="auto">Show wiring</button><button id="undo">Undo wire</button><button id="clear">Clear wires</button><span id="count"></span></div>
+<div class="explain" id="tips"></div>
+</section>
+<section class="control">
+<div class="row"><span id="number"></span><button id="reset">Reset lesson</button></div>
+<h2 id="task"></h2><p id="help"></p>
+<div id="programArea"></div>
+<form id="settings">
+<label>Route<select id="mode"><option value="rtu">Serial RTU</option><option value="tcp">TCP via gateway</option></select></label>
+<label>Device ID<select id="unit"><option>1</option><option>2</option></select></label>
+<label>Serial speed<select id="rate"><option>9600</option><option>19200</option></select></label>
+<label>Read registers<select id="offset"><option value="all">All three</option><option value="0">0 · Temperature</option><option value="1">1 · pH</option><option value="2">2 · Voltage</option><option value="3">3 · Unknown</option></select></label>
+<label class="wide">Simulated sensor · °C <output for="temp" id="degrees"></output><input id="temp" type="range" min="150" max="350" value="250"></label>
+<label class="wide">Water pH <output for="ph" id="value"></output><input id="ph" type="range" min="0" max="1400" value="700" step="1"></label>
+<label class="wide fault"><input type="checkbox" id="fault"><span id="faultName"></span></label>
+<label class="wide fault" id="pipe"><input form="settings" type="checkbox" id="block">Block the pipe</label>
+</form>
+<details id="editor"><summary>Program the ESP32</summary>
+<p>Read <b>(device, offset, count)</b>. Convert counts to °C. Switch the pump when the comparison is true.</p>
+<textarea id="code" aria-label="Practice program" rows="3" spellcheck="false"></textarea>
+<button id="run">Run program</button> <button id="restore">Reset code</button>
+<small>Practice language · Use &gt;, &lt;, &gt;= or &lt;=. The pump rule is illustrative.</small></details>
+<button id="send">Send request →</button><small>Uses the message log and default rule (above 24 °C). Choose Run program for your own rule.</small>
+<div id="feedback"><div id="status" role="status"></div>
+<button id="next" hidden>Next lesson →</button></div>
+</section>
+<section class="trace"><h2>Message log</h2><p id="path"></p>
+<label for="request">Request · hexadecimal bytes</label>
+<div class="edit"><input id="request" spellcheck="false" autocomplete="off"><button id="build">Rebuild</button></div>
+<small id="format"></small><div id="response">Reply pending</div>
+</section>
+</div>
+<details><summary>What is being simulated?</summary>
+<p>The trainer’s plan uses PowerHud Modbus Tester and real devices in class. Here, the sliders simulate a sensor’s register values. The program is a small local interpreter, not Arduino firmware. Changing settings rebuilds the request. A new reading is needed after each change.</p>
+<p>The reading and register scales follow Class 2, pages 13–15. This practice setup adds a controller with a built-in RS-485 interface, a matching sensor supply and a simulated network client. Nothing connects to a real network. The devices use address 1, 9600 bit/s and 8N1.</p>
+<p>A and B carry serial data on one pair. The two other terminals supply power to this model. RS-485 arrangements and terminal names vary. These symbols are not a physical pinout. The simulator omits termination, bias and electrical protection.</p>
+<p>In TCP mode the client contacts the local gateway, which polls the serial sensor. Only the client-side TCP messages appear in the log. The practice client uses transaction ID 0011. The editor accepts a single read of one to three holding registers (function 03). Rebuild restores the request from the settings.</p></details>
+</main></body></html>

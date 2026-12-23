@@ -7,7 +7,10 @@
 .c2 header span b{color:var(--muted);font-weight:400}
 .c2-layout{display:grid;grid-template-columns:254px minmax(0,1fr);max-width:1170px;padding:32px 28px 70px;gap:clamp(26px,5vw,70px);margin:auto}
 .c2-nav{position:sticky;top:16px;align-self:start;max-height:calc(100dvh - 32px);overflow:auto}
-.c2-title{font-size:21px;letter-spacing:-.4px;font-weight:650;line-height:1.32}
+.project{display:block;font-size:15px;font-weight:600;border:1px solid #2c635c;background:#103431;border-radius:9px;padding:10px 12px}
+.project:hover,.practical a:hover{text-decoration:underline}
+.practical{border-block:1px solid #30445e;padding-block:10px}
+.practical li{margin-block:9px}
 .c2-mark{margin:18px 0;font-size:14px;color:var(--muted)}
 .c2 progress{width:100%;display:block;accent-color:var(--guide);margin-top:6px}
 #c2Menu a{display:flex;gap:12px;padding:11px 12px;border-radius:10px;align-items:baseline;color:#c4d6ef;line-height:1.35;margin:3px 0}
@@ -18,7 +21,7 @@
 #c2Menu .passed span:before{content:"✓";color:var(--guide);font-size:16px}
 #c2Menu b{font-size:15px;font-weight:600}
 #c2Menu small{display:block;color:#adbed5;font-size:13px;margin-top:4px}
-#c2Map{margin-top:18px;width:100%}
+
 #c2Select{display:none}
 #c2Main{min-width:0;margin:0;padding:0}
 .c2 .study-text{max-width:790px}
@@ -55,9 +58,10 @@
 @media(max-width:925px){
  .c2-layout{grid-template-columns:minmax(0,1fr);padding:18px;gap:21px}
  .c2-nav{position:static;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;max-width:790px;margin:auto}
- #c2Menu,.c2-title{display:none}
+ #c2Menu{display:none}
+ .project{font-size:13px;padding:8px}
  #c2Select{display:block;flex:1;min-width:164px}
- #c2Map{width:auto;margin:0}
+
  .c2-mark{display:flex;align-items:center;width:100%;gap:10px;margin:0;order:3;font-size:13px}
  .c2 progress{flex:1;margin:0}
 }

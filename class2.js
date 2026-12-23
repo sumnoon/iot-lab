@@ -1,26 +1,8 @@
 'use strict';
 (()=>{
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
- const hex=(n,w=2)=>n.toString(16).padStart(w,'0').toUpperCase();
- const word=n=>[n>>8,n&255],bytes=a=>a.map(n=>hex(n)).join(' ');
+ const {hex,word,bytes,calculation,checkBytes,frame}=ModbusFrame;
  const ask=[1,3,0,0,0,3];
- function calculation(data){
-  let crc=0xffff;
-  const log=[[crc,'Start with all sixteen bits set to 1.']];
-  data.forEach((byte,j)=>{
-   const old=crc;crc^=byte;
-   log.push([crc,'Byte '+(j+1)+' · '+hex(old,4)+' XOR '+hex(byte,4)+' = '+hex(crc,4)]);
-   for(let bit=1;bit<=8;bit++){
-    const one=crc&1;crc>>>=1;
-    const shift=hex(crc,4);
-    if(one)crc^=0xa001;
-    log.push([crc,'Byte '+(j+1)+' · bit '+bit+' · Last bit '+one+'. Shift right to '+shift+(one?', then XOR with A001.':'. Keep that result.')])
-   }
-  });
-  return log
- }
- const checkBytes=data=>word(calculation(data).at(-1)[0]).reverse();
- const frame=a=>bytes([...a,...checkBytes(a)]);
  const field=(name,label,min,max,value)=>'<label>'+label+' <input id="'+name+'" type="range" min="'+min+'" max="'+max+'" value="'+value+'"></label>';
  const pad=(text,cls='')=>'<code class="c2-bytes '+cls+'">'+text+'</code>';
  const number=id=>Number($('#'+id).value);
@@ -107,19 +89,20 @@
  function draw(){
   const i=Math.max(0,modbusLessons.findIndex(l=>'#'+l.id===location.hash)),l=modbusLessons[i];
   const [question,options,right,reasons]=l.check;
-  document.title=l.title+' · Class 2 · IoT Lab';
+  document.title=l.title+' · Class 2 handbook';
   $('#c2Select').value=l.id;
   all('#c2Menu a').forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#c2Main').innerHTML=`<article class="study-text">
-  <div class="study-meta"><b>Class 2 PDF · ${i+1} / 6</b><span>Pages ${l.pages}</span></div>
+  <div class="study-meta"><b>Class 2 PDF · ${i+1} / 6</b><span>Pages ${l.pages}</span><a class="practice-link" href="modbus.html#${l.id}">Open practice →</a></div>
   <h1>${l.title}</h1><p class="study-lead">${l.intro}</p>
   <div class="walk-slot"></div>
   <div class="c2-detail"><h2>How it works</h2>
   ${l.why.map(([title,p],j)=>'<section class="walk-section"><h3><span>0'+(j+1)+'</span>'+title+'</h3><p>'+p+'</p><button>Show in 3D ↑</button></section>').join('')}</div>
   <div class="study-work"><small>Extra practice · local simulation</small><h2>${l.lab}</h2><div id="bench"></div></div>
   <section class="study-reflect"><h3>Quick check</h3><p>${question}</p><div id="c2Choices">${options.map(o=>'<button>'+o+'</button>').join('')}</div><p id="c2Feedback" role="status"></p></section>
-  <div class="study-tail"><a href="${i?'#'+modbusLessons[i-1].id:'class1.html'}">${i?'← Previous':'← Class 1'}</a>
+  <div class="study-tail"><a href="${i?'#'+modbusLessons[i-1].id:'handbook.html'}">${i?'← Previous':'← Class 1'}</a>
   ${i<5?'<a class="btn primary" href="#'+modbusLessons[i+1].id+'">'+modbusLessons[i+1].short+' →</a>':'<button id="c2Review">Review Class 2</button>'}</div>
+  ${i===5?'<a class="project" href="modbus.html#tester">Start the trainer practical →</a>':''}
   <p class="c2-foot">Teaching models based on pages ${l.pages} of the Class 2 notes. All readings and connections are simulated locally.</p></article>`;
   Walkthrough.mount($('#c2Main'),14+i,l);labs[i]();
   const choices=all('#c2Choices button');

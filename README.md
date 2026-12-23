@@ -8,13 +8,16 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 ## Course structure
 
-[All classes](index.html) is the home page. Start with [Class 1](class1.html) for IoT foundations and continue to [Class 2](class2.html) for Modbus. There are 13 core lessons. The seven trainer labs in Class 1 are optional. The Class 1 handbook explains its seven core lessons and seven labs in depth. Class 2 has its own plan, six walkthroughs, practice and checks. Progress stays in the open lesson page.
+[All classes](index.html) is the home page. Start with [the Class 1 handbook](handbook.html) for IoT foundations and continue to [the Class 2 handbook](class2.html) for Modbus. In either handbook, choose **Open practice** for the matching simulator. Use **Back to handbook** to return to that topic. The [Class 2 simulator](modbus.html) models a serial sensor and a local gateway. Its wiring and scenarios are teaching examples. There are 13 core lessons. The seven trainer labs in Class 1 are optional. The Class 1 handbook explains its seven core lessons and seven labs in depth. Class 2 has its own plan, six walkthroughs, practice and checks. Progress stays in the open lesson page.
+
+### Class 2 trainer practical
+The trainer plans to use PowerHud Modbus Tester, real devices and programs in class. [Start the local practical](modbus.html#tester) to model that workflow. Simulate a sensor, wire the ESP32 training board, edit a three-line rule, then check the pump and water flow in the farm view. The practice interpreter accepts only the displayed read, temperature conversion and comparison syntax. It runs no firmware and makes no network requests. Each exercise starts with its own settings.
 
 ### Adding a class
 
-1. Create the new class page and give each lesson a stable hash route. Keep existing filenames and routes working.
+1. Create the new detailed handbook page and give each lesson a stable hash route. Keep existing filenames and routes working.
 2. Append an entry to the ordered list in [catalog.js](catalog.js). Include title, page, summary and a lessons array of triples containing the lesson name, learning goal and hash. For example, a lesson might use `["Water flow", "Read a flow meter.", "#flow"]`.
-3. Optional fields include tip, theme, labs and resources. Each lab or resource uses a label and a URL. Register an optional 3D cover in [covers.js](covers.js) and reference its key in art. Omitting art gives a numbered cover.
+3. Optional fields include tip, theme, practical (a short activity count), labs and resources. Each lab or resource uses a label and a URL. Register an optional 3D cover in [covers.js](covers.js) and reference its key in art. Omitting art gives a numbered cover.
 4. The home page computes class numbers, lesson counts, sequence and outlines from the catalog. Update any class-specific guidance and test the links with `node home-test.cjs`. Keep source handouts and private assets outside the public repository.
 
 ## Class 2 · Connecting Modbus devices to IoT platforms

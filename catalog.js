@@ -3,30 +3,31 @@
 // from these entries. "labs", "resources", "art" and "theme" are optional.
 const courseCatalog=[
  {
-  title:'IoT foundations',page:'class1.html',art:'board',theme:'blue',
+  title:'IoT foundations',page:'handbook.html',art:'board',theme:'blue',
   summary:'See how sensors, controllers and actuators work together. Wire an ESP32, run Arduino code and send simulated readings with HTTP, HTTPS and MQTT.',
-  tip:'New here? Open lesson 1 and warm the room to start the fan. Choose “Read the full explanation” for the 3D walkthrough.',
+  tip:'Choose a handbook lesson. Follow the 3D steps, then choose Open practice to try the simulator.',
   lessons:[
-   ['IoT architecture','Follow a temperature reading from a room to the cloud.','#lesson-1'],
-   ['Sensor inputs','Turn voltage, current and pulses into measurements.','#lesson-2'],
-   ['Actuator outputs','Control a fan or valve through a protected interface.','#lesson-3'],
-   ['ESP32 and Arduino','Read a sketch, explore pins and switch an LED.','#lesson-4'],
-   ['HTTP and HTTPS','Send a request and learn how the device checks server identity.','#lesson-5'],
-   ['MQTT messaging','Publish a reading and choose who receives it.','#lesson-6'],
-   ['IoT applications','Compare a fish pond and a compressed-air system.','#lesson-7']
+   ['IoT architecture','Follow a temperature reading from a room to the cloud.','#architecture'],
+   ['Sensor inputs','Turn voltage, current and pulses into measurements.','#sensors'],
+   ['Actuator outputs','Control a fan or valve through a protected interface.','#actuators'],
+   ['ESP32 and Arduino','Read a sketch, explore pins and switch an LED.','#arduino'],
+   ['HTTP and HTTPS','Send a request and learn how the device checks server identity.','#http'],
+   ['MQTT messaging','Publish a reading and choose who receives it.','#mqtt'],
+   ['IoT applications','Compare a fish pond and a compressed-air system.','#applications']
   ],
   labs:[
-   ['RS-485 wiring','trainer.html#rs485'],['Modbus polling','trainer.html#modbus'],
-   ['Optocouplers','trainer.html#opto'],['Ignition SCADA','trainer.html#ignition'],
-   ['Data-center automation','trainer.html#datacenter'],['Proximity sensors','trainer.html#proximity'],
-   ['Network paths','trainer.html#network']
+   ['RS-485 wiring','handbook.html#rs485'],['Modbus polling','handbook.html#modbus'],
+   ['Optocouplers','handbook.html#opto'],['Ignition SCADA','handbook.html#ignition'],
+   ['Data-center automation','handbook.html#datacenter'],['Proximity sensors','handbook.html#proximity'],
+   ['Network paths','handbook.html#network']
   ],
-  resources:[['Lesson plan','plan.html'],['Detailed handbook','handbook.html'],['Source notes','guide.html']]
+  resources:[['Lesson plan','plan.html'],['Source notes','guide.html']]
  },
  {
-  title:'Modbus and IoT',page:'class2.html',art:'farm',theme:'green',
-  summary:'Follow a pH reading from a hydroponic farm to a dashboard. Read registers, check messages for errors and compare Modbus RTU with Modbus TCP.',
-  tip:'Start with the farm. Use Next for each 3D step, then finish the experiment and quick check below the model.',
+  title:'Modbus and IoT',page:'class2.html',art:'farm',theme:'green',practical:'4 trainer activities',
+  summary:'Follow a pH reading from a hydroponic farm to a dashboard. Compare Modbus RTU and TCP, then program a simulated ESP32 to control a pump.',
+  tip:'Open a handbook chapter or try the four-part trainer practical below.',
+  resources:[['Trainer practical · 4 steps','modbus.html#tester']],
   lessons:[
    ['The hydroponic farm','Trace the path from a sensor to a pump and a screen.','#farm'],
    ['RTU and TCP layers','Compare how a serial cable and a network carry the same question.','#layers'],

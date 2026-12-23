@@ -8,25 +8,34 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="lesson.css"><link rel="stylesheet" href="dark.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="walk.css"><link rel="stylesheet" href="class2.css">
 <script src="orbit.js" defer></script><script src="models.js" defer></script><script src="inspect.js" defer></script>
-<script src="walk.js" defer></script><script src="class2-models.js" defer></script><script src="class2-data.js" defer></script><script src="class2.js" defer></script>
+<script src="walk.js" defer></script><script src="class2-models.js" defer></script><script src="class2-data.js" defer></script><script src="modbus-frame.js" defer></script><script src="class2.js" defer></script>
 </head>
 <body class="c2">
-<header><a class="brand home-link" href="index.html">← All classes</a><span>Class 2 <b> / Modbus and IoT</b></span><a href="class1.html">Class 1</a></header>
+<header class="book-header"><a href="index.html" class="brand home-link">← All classes</a><strong>Class 2 · Detailed handbook</strong><button class="btn" id="c2Map">Lesson plan</button></header>
 <div class="c2-layout">
 <div class="c2-nav">
-<div class="c2-title">Connecting Modbus devices to IoT platforms</div>
+<a class="project" href="modbus.html#tester">Trainer practical · 4 steps →</a>
 <div class="c2-mark"><span id="c2Score">0 of 6 checks</span><progress max="6" value="0" aria-label="Class 2 checks passed"></progress></div>
 <div role="navigation" id="c2Menu" aria-label="Class 2 lesson plan"></div>
 <select id="c2Select" aria-label="Choose a Class 2 lesson"></select>
-<button id="c2Map">Lesson plan &amp; sources</button>
+
 </div>
 <main id="c2Main"></main>
 </div>
 <dialog id="c2Plan" aria-labelledby="c2Heading"><div class="c2-close"><button aria-label="Close plan">×</button></div>
 <h2 id="c2Heading">Class 2 lesson plan</h2>
+<p>Start with the six handbook lessons, then <a href="modbus.html#tester">try the trainer’s four practical activities</a>. Each simulator task loads its own starting settings.</p>
 <p>Follow a water reading from a sensor to a screen. Each chapter starts with four 3D steps. Try the action, read the result, then choose Next. Finish with a local experiment and one quick check. You can retry any answer.</p>
 <p>Based on Sadat Rafi’s <i>Connecting Modbus Devices to IoT Platforms</i>, the Class 2 notes on Modbus RTU and Modbus TCP. Page numbers below refer to that handout. The diagrams, controls, fault scenarios, quizzes and extra calculations are teaching additions. The Class 1 trainer labs remain separate.</p>
 <div id="c2Outline"></div>
+<section class="practical"><h3>Trainer plan · Modbus from theory to practice</h3>
+<p>The trainer plans to write programs and test communication with real equipment in class. Try these four stages here with a browser simulation first.</p>
+<ol>
+<li><a href="modbus.html#tester">Simulate a sensor</a> like the classroom exercise with PowerHud Modbus Tester.</li>
+<li><a href="modbus.html#esp32">Connect an ESP32</a> and read measurements using Modbus.</li>
+<li><a href="modbus.html#control">Program a control rule</a> that responds to the data.</li>
+<li><a href="modbus.html#project">Build a hydroponic monitoring and control system</a> and check that water flows.</li>
+</ol><p>These exercises extend the handout. The simulated tester, code examples and pump rule are teaching examples. No PowerHud software or hardware is connected.</p></section>
 <p>For a refresher, try the Class 1 trainer labs on <a href="handbook.html#rs485">RS-485 wiring</a> and <a href="handbook.html#modbus">polling</a>. The original references are listed on page 16 of the Class 2 notes.</p>
 </dialog>
 </body></html>

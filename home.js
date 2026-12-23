@@ -49,24 +49,27 @@
  }
  const total=courseCatalog.reduce((n,c)=>n+c.lessons.length,0);
  $('#totals').textContent=courseCatalog.length+(courseCatalog.length===1?' class':' classes')+'  /  '+count(total,'core lesson');
- $('#suggestion').textContent='New to the Internet of Things? Start with Class 1. You can open any class at any time.';
+ $('#suggestion').textContent='New to IoT? Open the Class 1 handbook first. Use “View lessons” to jump to a topic in either handbook.';
  $('#route').textContent=courseCatalog.map((c,i)=>(i+1)+'. '+c.title).join('   →   ');
  courseCatalog.forEach((c,i)=>{
   const n=i+1,t='Class '+n;
   const card=make('article','card'),art=anchor(c.page,'','cover'),body=make('div','body');
   card.dataset.theme=c.theme||'blue';
-  art.setAttribute('aria-label','Open '+t+' · '+c.title);
+  art.setAttribute('aria-label','Open '+t+' detailed handbook · '+c.title);
   art.append(make('span','tag',t));
   if(c.art){
    const canvas=make('canvas','');canvas.dataset.model=c.art;canvas.setAttribute('aria-hidden','true');art.append(canvas)
   }else art.append(make('span','placeholder',String(n).padStart(2,'0')));
   const meta=make('div','meta');
   meta.append(make('span','',count(c.lessons.length,'lesson')));
+  if(c.practical)meta.append(make('span','',c.practical));
   if(c.labs?.length)meta.append(make('span','',count(c.labs.length,'optional lab')));
   const actions=make('div','actions'),view=make('button','view','View lessons');
   view.setAttribute('aria-label','View lessons for '+t);view.setAttribute('aria-haspopup','dialog');
   view.onclick=()=>show(c,n);
-  const start=anchor(c.page,'Start class '+n,'start');start.append(make('span','arrow','→'));
+  const start=anchor(c.page,'Open detailed handbook','start');
+  start.setAttribute('aria-label','Open detailed handbook for '+t);
+  start.append(make('span','arrow','→'));
   actions.append(start,view);
   body.append(meta,make('h2','',c.title),make('p','',c.summary),actions);
   card.append(art,body);$('#classes').append(card)

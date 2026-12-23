@@ -16,8 +16,9 @@ const FarmModels=(()=>{
   fins(x,.38,-.54,5,.12,.048,.02,.42,slate);
   port(x,.25,1.17);lamp(x-.46,.22,.82,on?mint:dim,.087)
  }
- function farm(k,on){
-  const alert=k===3&&on,water=k===0&&on;
+ function farm(k,on,system){
+  const alert=system?system.alert:k===3&&on,water=system?system.valid:k===0&&on;
+  const pump=system?system.pump:k===2&&on;
   part('Nutrient tank','The probes measure acidity, conductivity and temperature. The plants take up dissolved nutrients.',-3.67,1.45,0,()=>{
    chassis(-3.65,0,3.18,2.85,slate);
    box(-3.65,.6,0,2.99,.91,2.58,'1379b1',.11);
@@ -44,17 +45,17 @@ const FarmModels=(()=>{
   });
   part('ESP32 controller','This small computer asks the sensor for a reading and decides what to do locally.',-.99,.43,0,()=>board(-.99,on));
   part('Circulation pump','A relay lets a small control signal switch a separate power circuit. The wheel illustrates a running pump.',1.33,1,.4,()=>{
-   chassis(1.33,0,1.96,2.43,slate);block(1.33,-.62,1.47,.88,teal,on?green:dim);
+   chassis(1.33,0,1.96,2.43,slate);block(1.33,-.62,1.47,.88,teal,(system?pump:on)?green:dim);
    rod([1.33,1,.06],[1.33,1,.83],.73,ocean,32);
-   fan(1.33,1,.838,.65,k===2&&on?mint:metal);
+   fan(1.33,1,.838,.65,pump?mint:metal);
    m.tube([[1.33,1.5,.58],[1.33,1.99,.58],[2.1,1.99,.58]],.16,metal);
-   lamp(2.1,1.99,.58,k===2&&on?cyan:ink,.156)
+   lamp(2.1,1.99,.58,(system?system.flow:pump)?cyan:ink,.156)
   });
   part('Web dashboard','A remote display shows a copy of the readings. A broken link can leave it out of date.',4.11,1.37,0,()=>{
    box(4.11,.14,0,1.61,.19,1.01,slate,.05);box(4.11,.62,0,.29,.91,.23,metal);
-   screen(4.11,1.49,0,2.37,1.62,true,alert);lamp(5.11,2.11,.152,alert?red:mint,.106)
+   screen(4.11,1.49,0,2.37,1.62,system?system.valid:true,alert);lamp(5.11,2.11,.152,alert?red:mint,.106)
   });
-  trace(-2.14,-1.72,0,water?mint:blue);trace(-.25,.48,0,k===2&&on?mint:dim);
+  trace(-2.14,-1.72,0,water?mint:blue);trace(-.25,.48,0,pump?mint:dim);
   m.tube([[-.95,.22,-1.18],[-.95,.35,-1.68],[4.12,.35,-1.68],[4.12,.7,0]],.042,alert?orange:teal)
  }
  function stack(k,on){
@@ -186,9 +187,9 @@ const FarmModels=(()=>{
   ['Length','Count bytes after this field, starting with the Unit ID.',k===2&&!on?0:6],
   ['Reply ID','The reply must match the outstanding request. These numbers are a practice example.',k===3&&on?17:18]
  ],k,on,endpoint);
- return (lesson,{k,on})=>{
+ return (lesson,{k,on,system})=>{
   const saved=m;
-  try{m=new Mesh();[farm,stack,tables,rtu,reply,tcp][lesson](k,on);m.freeze();return m}
+  try{m=new Mesh();[farm,stack,tables,rtu,reply,tcp][lesson](k,on,system);m.freeze();return m}
   finally{m=saved}
  }
 })();
