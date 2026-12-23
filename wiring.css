@@ -1,0 +1,66 @@
+#objectOnly.pin-board{--panel:322px}
+#objectOnly.pin-open canvas{width:calc(100% - var(--panel) - 10px)}
+#objectOnly.pin-board :is(.exit,.cycle){top:12px}
+#objectOnly.pin-open .exit{right:calc(var(--panel) + 17px)}
+#objectOnly.pin-open .deck{left:calc((100% - var(--panel))/2);max-width:calc(96% - var(--panel))}
+#objectOnly.pin-open .azimuth{width:min(16vw,164px)}
+#objectOnly [hidden]{display:none!important}
+#objectOnly #pinPick{top:16px;right:78px;color:#1551c7;background:white;padding:11px 15px;line-height:20px}
+#objectOnly.pin-open #pinPick{display:none}
+#pinPanel{position:absolute;z-index:3;right:14px;top:50%;transform:translateY(-50%);width:var(--panel);max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff;border:1px solid #dae3ef;box-shadow:0 12px 45px #1b38510e;border-radius:18px;padding:18px 19px;font-size:14px;line-height:1.48}
+#pinPanel p{margin:8px 0 0;font-size:14px;line-height:1.47}
+#pinPanel .wire-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+#pinPanel .wire-title b{font-size:16px;letter-spacing:-.3px}
+#pinPanel small{display:block;font-size:12px;color:#667b92;margin-top:1px}
+#pinPanel .pin-roles{font-weight:600;color:#006f68;font-size:13px}
+#objectOnly #pinPanel select{display:block;width:100%;background:#f4f7fc;border:1px solid #dae2ed;border-radius:9px;padding:10px 9px;font-size:14px;font-weight:600;color:#183050}
+#objectOnly #pinPanel #pinID{font-size:17px;color:#1b4dc6}
+#objectOnly #pinPanel .wire-go{width:100%;background:#1f57df;color:white;padding:11px 14px;margin-top:13px}
+#objectOnly #pinPanel .wire-go:hover{background:#1943b7}
+#pinPanel .wire-section{border-top:1px solid #e4ebf5;margin-top:15px;padding-top:13px}
+#pinPanel .pin-pick{display:block;font-weight:600;font-size:13px;margin:0 0 9px}
+#pinPanel .pin-pick select{margin-top:5px}
+#pinPanel .wire-list{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:12px}
+#pinPanel .wire-list span{font-size:12px;color:#425575;display:inline-flex;gap:5px;align-items:center}
+#pinPanel .wire-list i{border-radius:3px;width:14px;height:4px}
+#pinPanel .wire-warn{border-radius:8px;background:#fff6e9;color:#81460d;font-size:13px;padding:10px}
+#pinPanel .wire-range{display:flex;gap:13px;align-items:center;margin:10px 0;font-size:13px}
+#pinPanel output{display:block;font-size:18px;font-weight:650;color:#007265;margin:3px 0;font-variant-numeric:tabular-nums}
+#objectOnly #pinPanel .wire-remove{margin-top:8px;color:#a23824;padding:6px 0;font-size:13px}
+#pinPanel .wire-chips{display:flex;flex-wrap:wrap;margin-top:12px;gap:6px}
+#objectOnly #pinPanel .wire-chips button{background:#edf2f9;font-size:12px;padding:6px 9px}
+#objectOnly #pinPanel .wire-chips button[aria-pressed=true]{background:#daebff;color:#184fc8}
+#pinTip{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;padding:6px 10px;border-radius:7px;background:#152e50;color:white;z-index:4;pointer-events:none}
+#pinMark{position:absolute;top:-12px;left:-12px;pointer-events:none;width:24px;height:24px;border:3px solid #2c71f9;border-radius:50%;box-shadow:0 0 0 2px white,inset 0 0 0 1px white}
+@media(max-width:1030px){#objectOnly.pin-open .deck{flex-wrap:wrap;width:max-content}#objectOnly.pin-open .azimuth{width:calc(100% - 108px)}}
+@media(max-width:760px) and (orientation:portrait), (max-width:530px){
+ #objectOnly.pin-open canvas{width:100%;height:55dvh}
+ #pinPanel{width:calc(100% - 18px);height:44dvh;max-height:none;top:auto;transform:none;bottom:7px;right:9px;box-shadow:0 0 15px #2036790a;padding:13px 16px}
+ #objectOnly.pin-open .deck{display:none}
+ #objectOnly.pin-open .exit{right:9px}
+ #pinPanel .wire-title{margin-bottom:8px}
+ #pinPanel .wire-section{margin-top:10px;padding-top:9px}
+}
+@media(max-width:610px){#objectOnly.pin-board .cycle{max-width:calc(100% - 82px)}#objectOnly.pin-board #pinPick{top:68px;right:10px;font-size:12px;padding:6px 10px}}
+@media(max-height:550px) and (min-width:531px){#objectOnly.pin-open{--panel:254px}#objectOnly.pin-open .deck{display:none}#objectOnly.pin-open .cycle{max-width:calc(100% - var(--panel) - 92px)}}
+
+
+#objectOnly #wireGuides{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;font:600 12px system-ui,sans-serif;overflow:hidden}
+#objectOnly.pin-open #wireGuides{width:calc(100% - var(--panel) - 10px)}
+#objectOnly #wireNotice{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#163355;color:white;pointer-events:none;z-index:5;padding:11px 16px;font-weight:550;font-size:14px;line-height:1.45;box-shadow:0 5px 18px #142a4421;max-width:calc(100% - 30px);width:max-content;border-radius:13px;text-align:center}
+#objectOnly.pin-open #wireNotice{left:calc((100% - var(--panel))/2);max-width:calc(100% - var(--panel) - 30px)}
+#objectOnly #wireNotice[data-kind=good]{background:#00695c}
+#objectOnly #wireNotice[data-kind=error]{background:#a42e22}
+#objectOnly.wire-feedback .deck,#objectOnly.wiring-now .float{opacity:0;pointer-events:none}
+#objectOnly.wiring-now canvas{cursor:crosshair}
+#objectOnly #pinPanel .wire-auto{width:100%;font-size:13px;color:#2452bf;margin-top:4px}
+#objectOnly #pinPanel button:disabled{opacity:.5;cursor:default}
+#pinPanel #wireEditor{margin:12px 0;border-block:1px solid #e4ebf5;padding:9px 0}
+#wireEditor summary{cursor:pointer;font-size:13px;color:#2054bd;font-weight:650}
+#wireEditor label{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;font-size:12px;margin-top:7px}
+#objectOnly #wireEditor select{padding:7px;font-size:13px}
+#pinPanel #wireEditor p{font-size:12px}
+@media(max-width:760px) and (orientation:portrait), (max-width:530px){
+ #objectOnly.pin-open #wireGuides{width:100%;height:55dvh}
+ #objectOnly.pin-open #wireNotice{bottom:calc(45dvh + 7px);left:50%;max-width:calc(100% - 18px);font-size:12px;padding:6px 10px}
+}

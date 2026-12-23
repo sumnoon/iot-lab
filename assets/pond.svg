@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Oxygen sensor connects to a local controller that operates the pond aerator">
+<title>Oxygen sensor connects to a local controller that operates the pond aerator</title>
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#def3ff"/><stop offset=".45" stop-color="#8eadc9"/><stop offset="1" stop-color="#46617e"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#155d79"/><stop offset="1" stop-color="#102e4c"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#2e455e"/></pattern>
+</defs>
+<rect width="760" height="400" fill="#0e1b2c"/><rect width="760" height="400" fill="url(#dots)"/>
+<g font-family="Segoe UI, sans-serif" font-size="23" font-weight="600" fill="#deecff" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 216 Q50 190 100 216 T200 216 T300 216 T400 216 T500 216 T600 216 T700 216 T800 216V400H0Z" fill="url(#sea)" stroke="#4bc9d6" stroke-width="4"/>
+<text x="122" y="81">Oxygen sensor</text><text x="368" y="46">Local controller</text><text x="613" y="81">Aerator</text>
+<path d="M123 225V127H304M430 127H613V163" fill="none" stroke="#77dfc4" stroke-width="6"/>
+<path d="M225 115L242 127L225 139M500 115L517 127L500 139" fill="none" stroke="#8cfbd3" stroke-width="6"/>
+<rect x="301" y="67" width="134" height="114" rx="12" fill="#2260a7" stroke="#75aff3" stroke-width="4"/>
+<rect x="320" y="88" width="96" height="43" rx="5" fill="#0a2837"/>
+<path d="M330 117H350L361 98L371 120L384 110H404" stroke="#68e7c7" stroke-width="4" fill="none"/>
+<circle cx="329" cy="154" r="7" fill="#68e7c7"/><circle cx="353" cy="154" r="7" fill="#a9c6e6"/>
+<rect x="105" y="186" width="36" height="102" rx="13" fill="url(#metal)"/><rect x="104" y="237" width="38" height="35" fill="#23476d"/><text x="123" y="342" fill="#86ead6">O₂</text>
+<rect x="525" y="188" width="177" height="36" rx="14" fill="#df963e"/><rect x="568" y="144" width="90" height="53" rx="12" fill="url(#metal)"/>
+<path d="M613 220V262M549 262H675" stroke="#aecde5" stroke-width="11"/>
+<path d="M524 186Q475 154 481 195M702 186Q747 156 743 195M528 166Q504 125 480 138M698 166Q719 123 742 142" stroke="#72e1fb" stroke-width="6" fill="none"/>
+<g fill="none" stroke="#7be1f7" stroke-width="3"><circle cx="514" cy="265" r="9"/><circle cx="556" cy="302" r="7"/><circle cx="592" cy="337" r="10"/><circle cx="630" cy="306" r="6"/><circle cx="691" cy="282" r="10"/><circle cx="705" cy="245" r="5"/><circle cx="471" cy="307" r="7"/><circle cx="539" cy="337" r="4"/></g>
+<g fill="#7ccee2"><path d="M260 292Q311 241 373 292Q311 343 260 292L226 313V271Z"/><path d="M395 344Q369 314 324 344Q369 374 395 344L419 359V329Z"/></g><circle cx="350" cy="289" r="5" fill="#124669"/><circle cx="341" cy="342" r="4" fill="#124669"/>
+</g></svg>

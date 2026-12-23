@@ -1,0 +1,74 @@
+#intro{max-width:78ch;line-height:1.55;margin-bottom:17px}
+#firstSteps,.first-code{--glow:var(--blue);--tint:#162e4f}
+#firstSteps[data-trainer]{--glow:var(--green);--tint:#123834}
+.fs-warm,.fs-walk,.first-code{margin:0 0 16px;padding:18px 21px;border:1px solid var(--line);border-radius:15px;background:#101c2d;font-size:15px;line-height:1.52}
+.fs-warm{background:linear-gradient(115deg,#132944,#112135 63%,#102833);border-color:#284766}
+.fs-flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fs-warm p,.first-code p{margin:6px 0 0;color:#c1d2e8}
+.fs-warm small,.first-code small{font-weight:600;color:#9ac4ff;font-size:13px}
+.fs-warm strong{font-size:18px}
+.fs-loop{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:9px;align-items:center;margin:14px 0}
+.fs-loop>div{background:#0b1829;border:1px solid #304864;display:grid;align-content:center;justify-items:center;height:100%;padding:11px;gap:3px;border-radius:11px}
+.fs-loop>span{color:#78a5ce;font-size:23px;text-align:center}
+.fs-loop b,.fs-loop label{font-weight:600}
+.fs-loop input{width:min(95%,230px);height:18px;min-width:0}
+.fs-loop output{color:#aaccff;font-weight:650;font-variant-numeric:tabular-nums}
+.fs-loop.cool>div:last-child{background:#0d3435;border-color:#287a73}
+.fs-loop.cool svg,.fs-loop.cool output{color:#63ebc9}
+.fs-loop.cool svg{animation:fs-spin 1.25s linear infinite}
+@keyframes fs-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fs-loop.cool svg{animation:none}}
+.fs-phone{font-weight:600}
+.fs-phone input{vertical-align:middle;margin:0 7px 2px 0;width:17px;height:17px}
+.fs-phone output{color:var(--green)}
+#fsWhy{font-size:14px}
+.fs-walk{scroll-margin:10px;padding-block:15px}
+.fs-head h2{font-size:18px;font-weight:650;margin:0;line-height:1.32}
+#fsTerms{font-size:13px;flex-shrink:0;color:var(--glow);padding:7px 11px}
+#fsTerms[aria-expanded=true]{background:var(--tint)}
+#fsWords{margin:10px 0 0}
+#fsWords>div{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(110px,23%) 1fr;gap:12px;padding:10px 0;font-size:14px}
+#fsWords dt{color:var(--glow);font-weight:650}
+#fsWords dd{margin:0;color:#c4d2e5}
+.fs-steps{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 10px}
+.fs-steps button{padding:8px 12px;font-size:14px;color:var(--ink)}
+.fs-steps b{color:var(--glow);font-variant-numeric:tabular-nums}
+.fs-steps button[aria-pressed=true]{background:var(--tint);color:var(--glow);border-color:var(--glow)}
+.fs-steps button:last-child{margin-left:auto;color:#74e5ca}
+#fsExplain{color:#bed0e6;font-size:15px}
+.fs-task{font-size:15px;padding:14px 20px;color:#d0e5ff;background:#182f4c;scroll-margin-top:10px;line-height:1.5}
+.fs-task b{color:#98c6ff;margin-right:6px}
+.fs-task.fs-success{background:#123630;color:#d1f4e7}
+.fs-success b,.fs-success button{color:var(--green)}
+.fs-success button{background:transparent;padding:3px 6px;border:0}
+.fs-target{outline:2px solid #7dbaef;outline-offset:2px}
+.first-code{margin-top:14px}
+.first-code h3{margin:0}
+.first-code small{margin-left:6px}
+.first-code li{margin-top:9px}
+.first-code ol{padding-left:22px}
+.first-code a{font-weight:650}
+@media(max-width:715px){
+ .fs-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .fs-steps button,.fs-steps button:last-child{padding:9px 6px;gap:6px;margin:0;font-size:13px}
+ .fs-loop{grid-template-columns:1fr 12px 1fr 12px 1fr;gap:4px}
+ .fs-loop>div{padding:9px 4px;text-align:center;font-size:13px}
+ .fs-loop>span{font-size:14px}
+ .fs-loop small{font-size:12px}
+ .fs-loop .fs-flex{flex-direction:column;gap:2px}
+ .fs-loop .fs-flex svg{width:26px;height:26px}
+ .fs-head h2,.fs-warm strong{font-size:16px}
+ .fs-warm,.fs-walk,.fs-task,.first-code{padding:13px 12px;font-size:14px}
+ .fs-warm .fs-flex{flex-wrap:wrap;gap:5px}
+ .fs-phone{font-size:13px}
+ #fsWords>div{grid-template-columns:1fr;gap:3px}
+ #fsExplain{font-size:14px}
+}
+@media(max-width:425px){
+ .fs-loop{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fs-loop>span{display:none}
+ .fs-loop>div{min-width:0}
+ .fs-loop input{width:95%}
+ .fs-head{gap:6px}
+ #fsTerms{font-size:12px;padding-inline:7px}
+}

@@ -1,0 +1,21 @@
+#objectOnly{width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;border:none;border-radius:0;padding:0;background:#f6f8fc;overflow:hidden}
+#objectOnly::backdrop{background:#f6f8fc;backdrop-filter:none}
+body:has(#objectOnly[open]){overflow:hidden}
+#objectOnly canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0;filter:drop-shadow(0 15px 13px #112b5319)}
+#objectOnly canvas:active{cursor:grabbing}
+#objectOnly .float{display:flex;gap:5px;align-items:center;position:absolute;z-index:1;background:#ffffffed;padding:5px;border-radius:13px;box-shadow:0 3px 18px #19375812;transition:opacity .23s}
+#objectOnly.clean .float{opacity:0;pointer-events:none}
+#objectOnly .exit{right:16px;top:16px}
+#objectOnly .deck{bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:95%;justify-content:center}
+#objectOnly .cycle{top:16px;left:16px;max-width:calc(100% - 92px)}
+#objectOnly button,#objectOnly select{border:none;border-radius:9px;background:transparent;padding:9px;color:var(--ink)}
+#objectOnly button[aria-pressed=true],#objectOnly button:hover{color:var(--blue);background:#e6eeff}
+#objectOnly select{min-width:0;text-overflow:ellipsis}
+#objectOnly .azimuth{width:clamp(80px,20vw,270px);flex:none}
+.az-value{min-width:36px;text-align:center;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+#objectOnly .deck button:disabled{display:none}
+@media(max-width:670px){#objectOnly .deck{width:max-content;flex-wrap:wrap;gap:3px}#objectOnly .azimuth{width:calc(100% - 94px)}#objectOnly button{padding:8px}#objectOnly .exit{right:10px;top:10px}#objectOnly .cycle{left:10px;top:10px}}
+@media(prefers-reduced-motion:reduce){#objectOnly .float{transition:none}}
+#objectOnly #modelAction{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 60px);left:50%;transform:translateX(-50%);background:#fff;padding:9px 15px;color:var(--blue)}
+#objectOnly #modelAction[hidden]{display:none}
+@media(max-width:670px){#objectOnly #modelAction{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 96px)}}

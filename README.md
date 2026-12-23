@@ -1,0 +1,49 @@
+# IoT Lab
+
+[**Open the interactive website**](https://sumnoon.github.io/iot-lab/) · [Lesson plan](https://sumnoon.github.io/iot-lab/plan.html) · [Trainer labs](https://sumnoon.github.io/iot-lab/trainer.html)
+
+Learn the Internet of Things by changing a room’s temperature, wiring a simulated ESP32 and running a small Arduino sketch. You only need a modern browser. All device and network activity is simulated locally.
+
+![Interactive ESP32 with an LED, float switch and editable Arduino sketch](assets/preview.png)
+
+## Start here
+
+1. [Cool a room](https://sumnoon.github.io/iot-lab/). Move the temperature past 30 °C and try disconnecting the simulated Internet.
+2. Use the three numbered demonstrations in each topic, then choose **Your turn**. **Key words** explains unfamiliar terms. Each quick check gives feedback.
+3. [Wire an SHT31 sensor](https://sumnoon.github.io/iot-lab/index.html#lesson-1/object-2/pin-8/manual). Drag data, clock, power and ground leads to the board. Try disconnecting one.
+4. [Run a switch and LED sketch](https://sumnoon.github.io/iot-lab/index.html#lesson-1/object-2/sketch). Click **Run**, toggle the switch and change the condition in the editor.
+
+## Explore
+
+The seven core lessons cover architecture, sensor inputs, actuator outputs, ESP32 and Arduino, HTTP and HTTPS, MQTT and applications. Seven optional trainer labs explore RS-485, Modbus polling, optocouplers, Ignition SCADA, data centers, proximity sensors and network paths.
+
+Drag to orbit, scroll or pinch to zoom and click a component to isolate it. Escape hides the editor or closes an isolated model. Press C on the isolated board to reopen the editor. Scores, connections and edits last until you reload the tab.
+
+## Scope and sources
+
+This independent study project follows the topics in BRAC University’s ITS 506 Week 1 handout, *Core IoT Foundations*, and related trainer notes. [Page notes and technical references](https://sumnoon.github.io/iot-lab/guide.html) distinguish the handout, supplementary practice and uncertain details. The handout and its photographs are excluded. The site uses original illustrations and generated models.
+
+The wiring model represents a particular ESP32-S3-DevKitC-1 revision. The interpreter supports the Arduino subset described in the editor’s Help. Its timing and electrical behaviour are simplified. The models are teaching aids. Check board documentation and circuit protection before working with hardware.
+
+HTTP and MQTT examples use fictional identifiers. The site never sends readings or contacts a live IoT service. The networking lessons distinguish classroom experiments from deployments that validate server identity and protect credentials.
+
+## Run locally
+
+Open `index.html` with the repository files together. No build step or login is required. You can also serve the folder with a static HTTP server. GitHub Pages publishes the root of `main`.
+
+## Testing
+
+The browser tests use Node.js, Playwright and Chromium. In an environment with these tools already available, set `CHROME_PATH` to an installed Chrome executable or use Playwright’s configured Chromium. Run each check from the project root.
+
+```sh
+node test.cjs
+node beginner-test.cjs
+node plan-test.cjs
+node trainer-test.cjs
+node pdf-3d-test.cjs
+node wiring-test.cjs
+node manual-test.cjs
+node sketch-test.cjs
+```
+
+The tests exercise the lesson offline and fail on page errors, missing resources and unexpected web requests.

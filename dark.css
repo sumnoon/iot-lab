@@ -1,0 +1,113 @@
+:root{color-scheme:dark;--blue:#90baff;--green:#5fdfc2;--ink:#e3ecfc;--muted:#a9bad1;--line:#2a394f;--pale:#1e3657;--surface:#121d2c;--raised:#19283a;background:#0a111c;color:var(--ink)}
+header,aside,dialog,.lab,.quiz,details,.segments,.photo,.packet,.checks label,.results,.meter,.endpoint .tile,#lab .stage,#lab .route,.annotation:not([hidden]),.expanded #tools,.expanded #result,table,#notes{background:var(--surface)}
+button,a.btn,select,.answers b,#lab .meter,thead th{background:var(--raised);color:var(--ink)}
+button:hover:not(:disabled),a.btn:hover,select:hover,.segments button[aria-pressed=true],.pdf-origin b,nav button[aria-current]{background:var(--pale);color:var(--blue);border-color:#4f6b8e}
+.primary,button.primary:hover:not(:disabled),nav button[aria-current] i{background:#305ed3;border-color:#396deb;color:white}
+progress,progress::-webkit-progress-bar{background:#26374c}
+.grid{background-color:#101b2a;background-image:radial-gradient(#2b3c53 1px,transparent 1.25px)}
+#lab .link span{background:var(--surface)}
+.pdf-pin,.pin,#wirePins,#focusModel,#pdfLabels[aria-pressed=true]{border-color:#3a5373}
+#lab .link span,.packet code,.link span,.line,#wirePins,.camera,.pdf-camera,.hint3,summary,main a,#ref a,footer a,#context a{color:var(--blue)}
+#trainerLink,.trainerLinks,.trainer,#result .tile,.transport.verified,.checks .received,.answers button.good,.answers button.good:hover,#nav[aria-label="3D trainer labs"] button[aria-current]{background:#123733;color:var(--green);border-color:#296259}
+#trainerLink:hover{background:#174841}
+.trainerLinks a,.packet code b,#feedback.ok,.trainerLinks a:hover{color:var(--green)}
+.warning,.warning p,.transport,.answers button.bad,.answers button.bad:hover{background:#39291c;color:#ffc587;border-color:#735036}
+#feedback:not(:empty):not(.ok),#matrix td:last-child{color:#ffc18a}
+pre{background:#0b1423}
+#objectOnly{background:radial-gradient(ellipse at 49% 45%,#1c2b40 0%,#101b2b 54%,#09111c);color:var(--ink)}
+#objectOnly canvas{filter:drop-shadow(0 18px 15px #0007)}
+#objectOnly .float,#objectOnly #modelAction,#objectOnly #pinPick,#objectOnly #codePick,#pinPanel{background:#152235f5;border:1px solid #2c415d;color:var(--ink);box-shadow:0 7px 28px #0409103b}
+#objectOnly button[aria-pressed=true],#objectOnly button:hover,#objectOnly #pinPanel .wire-chips button[aria-pressed=true],#objectOnly #pinPick:hover,#objectOnly #codePick:hover{color:var(--blue);background:var(--pale)}
+#objectOnly option{background:#162439;color:var(--ink)}
+#pinPanel .pin-roles,#pinPanel output{color:var(--green)}
+#pinPanel small,#pinPanel .wire-list span,#wireEditor label,#objectOnly .az-value{color:var(--muted)}
+#pinPanel .wire-warn{background:#422f20;color:#ffd59d}
+#pinPanel .wire-section,#pinPanel #wireEditor{border-color:var(--line)}
+#wireEditor summary,#objectOnly #pinPanel #pinID,#objectOnly #pinPanel .wire-auto{color:var(--blue)}
+#objectOnly #pinPanel .wire-remove{color:#ff9d91}
+#objectOnly #pinPanel select,#objectOnly #pinPanel .wire-chips button{background:#0e1929;color:var(--ink);border-color:#354966}
+#objectOnly #pinPanel .wire-go{background:#2d61da}
+#objectOnly #editCode{width:100%;margin-top:12px;background:#1a3551;color:#a1cbff}
+#pinTip,#objectOnly #wireNotice{background:#243b56;color:#f1f6ff;border:1px solid #526e90}
+#objectOnly #wireNotice[data-kind=error]{background:#792f30;border-color:#cc665f}
+#objectOnly #wireNotice[data-kind=good]{background:#15574e;border-color:#259581}
+#objectOnly #codePick{right:228px;top:16px;padding:11px 14px;color:#8eebda;line-height:20px}
+#objectOnly.pin-open #codePick{display:none}
+#objectOnly.code-open{--panel:clamp(365px,36vw,535px)}
+#sketchPanel{position:absolute;inset:12px 12px 12px auto;display:flex;flex-direction:column;width:calc(var(--panel) - 4px);background:#101b2b;border:1px solid #2c405c;border-radius:17px;overflow:hidden;box-shadow:0 12px 45px #0207114d;font:14px/1.45 "Segoe UI",sans-serif;color:var(--ink)}
+.sk-head,.sk-tools,.sk-monitor>div,#skInputs label{display:flex;align-items:center;gap:9px}
+.sk-head{padding:13px 15px 9px}
+.sk-head span{color:var(--muted);font-size:12px}
+.sk-head strong{font-size:18px;letter-spacing:-.35px}
+#objectOnly #skClose{margin-left:auto;padding:6px}
+.sk-tools{padding:0 15px;gap:5px}
+#objectOnly #sketchPanel button{font-size:13px;padding:7px 10px;color:#aac5e9}
+#objectOnly #sketchPanel #skRun{background:#66e3c3;color:#072620;padding-inline:16px}
+#objectOnly #sketchPanel #skRun.stopping{background:#ffad98;color:#461016}
+#objectOnly #skHelp{margin-left:auto}
+#skInfo{padding:10px 16px;color:var(--muted);font-size:13px;max-height:85px;overflow:auto;overflow-wrap:anywhere}
+#skInfo[data-mode=run]{color:var(--green)}
+#skInfo[data-mode=warn]{color:#ffcd87}
+#skInfo[data-mode=error]{color:#ff998d}
+#skGuide{font-size:13px;color:#bbcee6;padding:12px 16px;max-height:28%;overflow:auto;background:#1a2c43}
+.sk-work{position:relative;min-height:80px;flex:1;background:#0a1321;border-block:1px solid #23354d}
+#skCode,#skPaint,.sk-lines{position:absolute;inset:0 0 0 40px;width:calc(100% - 40px);height:100%;border:0;outline:0;background:transparent;border-radius:0;box-shadow:none;margin:0;padding:13px 10px 17px 4px;font:14px/21px Consolas,"Courier New",monospace;letter-spacing:0;white-space:pre;tab-size:2;overflow:auto;resize:none;scrollbar-width:thin;scrollbar-gutter:stable}
+.sk-lines{inset:0 auto 0 0;width:40px;color:#627c9d;text-align:right;overflow:hidden;padding-right:9px;scrollbar-gutter:auto;user-select:none}
+#skPaint{pointer-events:none;color:#e1eafb;overflow:hidden}
+#skCode{color:transparent;-webkit-text-fill-color:transparent;caret-color:#effaff}
+#skCode::selection{background:#598bce60}
+#skPaint .tok-type{color:#cfabff}
+#skPaint .tok-str{color:#fac083}
+#skPaint .tok-num{color:#77e0ba}
+#skPaint .tok-fn{color:#82c7ff}
+#skPaint .tok-comment{color:#91a4bd}
+#skInputs{padding:9px 16px;border-bottom:1px solid var(--line);max-height:21%;overflow:auto}
+#skInputs label{font-size:13px;justify-content:space-between;min-height:29px}
+#skInputs input{min-width:38px;flex:1;max-width:55%}
+#skInputs b{color:#88dfc8;font:13px Consolas,monospace}
+#objectOnly #skInputs button{background:#213551;padding:5px 14px}
+.sk-monitor{padding:4px 16px 12px}
+.sk-monitor>div{justify-content:space-between;color:#b7c9e4;font-size:13px}
+#skSerial{background:transparent;border:0;margin:0;padding:0;height:clamp(40px,9vh,110px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#6ce1be;font:13px/19px Consolas,monospace}
+#skSerial:empty:before{content:'Waiting for Serial output';color:#8295af}
+@media(max-width:790px){
+ #objectOnly.pin-board #codePick{top:68px;right:158px;font-size:12px;padding:6px 10px}
+ #objectOnly.pin-board #pinPick{top:68px;right:10px;font-size:12px;padding:6px 10px}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:530px){
+ #objectOnly.code-open canvas,#objectOnly.code-open #wireGuides{width:100%;height:37dvh}
+ #sketchPanel{inset:auto 7px 6px;width:auto;height:62dvh;border-radius:12px}
+ #objectOnly.code-open #wireNotice{bottom:calc(63dvh + 5px)}
+}
+@media(max-height:620px),(max-width:760px){
+ #sketchPanel{overflow:auto}
+ .sk-head{padding:3px 10px}.sk-head strong{font-size:16px}
+ .sk-tools{padding:0 8px;gap:0}
+ #objectOnly #sketchPanel button{font-size:12px;padding:5px 7px}
+ #skInfo{padding:6px 11px;flex:none}
+ #skInputs{padding:5px 10px;flex:none}
+ #skGuide{flex:none}
+ #skSerial{height:36px}
+ .sk-monitor{padding:0 10px 5px}
+ #skCode,#skPaint,.sk-lines{font-size:12px}
+ #objectOnly.code-open .deck{display:none}
+}
+@media(max-height:550px) and (min-width:531px){#objectOnly.code-open{--panel:316px}}
+
+
+#skPaint span{display:inline;margin:0;padding:0}
+#skCode,#skPaint{font-variant-ligatures:none;overflow-wrap:normal;tab-size:2}
+#objectOnly.code-open .cycle,#objectOnly.code-open .deck{display:none}
+#objectOnly.code-open .exit{top:12px}
+#objectOnly.code-open .exit button{color:#c5d7ef}
+#objectOnly.code-open .exit:not(:hover){opacity:.65}
+#objectOnly.code-open.clean .exit{opacity:0}
+#objectOnly.code-open #wireGuides{z-index:1}
+#objectOnly.code-open #pinTip{z-index:6}
+
+
+@media(max-width:730px){tbody th{background:#172940}}
+@media print{
+ :root{color-scheme:light;--ink:#102039;--muted:#30435a;--line:#b6c6da;--surface:white;--raised:#edf3fa;background:white;color:#102039}
+ main a,#matrix td:last-child{color:#164789}
+}
