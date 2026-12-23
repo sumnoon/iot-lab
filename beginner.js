@@ -197,6 +197,7 @@ function teach(trainer,i){
  <div id="fsExplain" role="status">Select the numbered steps to change the model below. Then choose <b>Your turn</b> to try it yourself.</div>
  </section>`;
  if(!trainer&&i===0)initStarter();
+ StudyGuide.mount($('.fs-walk'),i+(trainer?7:0));
  if(!trainer&&i===3)$('#supplement').insertAdjacentHTML('beforeend',extraPractice());
  const words=$('#fsWords');
  $('#fsTerms').onclick=e=>{words.hidden=!words.hidden;e.currentTarget.setAttribute('aria-expanded',!words.hidden)};

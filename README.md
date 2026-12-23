@@ -6,6 +6,10 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 ![Interactive ESP32 with an LED, float switch and editable Arduino sketch](assets/preview.png)
 
+## Read at your own pace
+
+[Open the 14-chapter handbook](https://sumnoon.github.io/iot-lab/handbook.html). Each lesson and trainer lab also includes **Read the full explanation** beside the demonstration. Try the worked example and predict the answer before revealing the reasoning.
+
 ## Start here
 
 1. [Cool a room](https://sumnoon.github.io/iot-lab/). Move the temperature past 30 °C and try disconnecting the simulated Internet.
@@ -38,6 +42,7 @@ The browser tests use Node.js, Playwright and Chromium. In an environment with t
 ```sh
 node test.cjs
 node beginner-test.cjs
+node reader-test.cjs
 node plan-test.cjs
 node trainer-test.cjs
 node pdf-3d-test.cjs

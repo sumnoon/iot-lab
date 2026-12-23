@@ -120,6 +120,7 @@ function build(){
   $('#plTopic').innerHTML=`
    <div class="pl-origin"><span>${trainer?'Trainer addition':'PDF lesson'} ${num(n)}</span> ${trainer?'Related PDF':'PDF'} ${pages.length===1?'p.':'pp.'} ${pages}</div>
    <h2>${title}</h2><p class="pl-goal">${FirstSteps.description(group,n)[1]}</p>
+   <p class="pl-next"><a target="_blank" rel="noopener" href="${StudyGuide.book(n+7*group)}">Read this chapter with worked examples ↗</a></p>
    <p class="pl-next"><b>After the three demonstrations</b> · ${goal}</p>
    <ol>${steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
    <details class="pl-reveal"><summary>${question}</summary><p>${answer}</p></details>
