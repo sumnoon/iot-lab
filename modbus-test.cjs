@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{
  const live=process.argv.includes('--live'),preview=process.argv.includes('--preview'),soft=process.argv.includes('--software');
@@ -20,8 +20,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   for(const id of ['farm','layers','registers','rtu','decode','tcp']){
    await click('#c2Menu a[href="#'+id+'"]');await p.waitForSelector('.practice-link[href="modbus.html#'+id+'"]')
   }
-  await click('.practice-link');await p.waitForSelector('#send');await click('#back');await p.waitForSelector('#mismatch');
-  await click('.c2-nav .project');await p.waitForSelector('#send');
+  await click('.practice-link');await p.waitForSelector('#back[href="class2.html#tcp"]');await click('#back');await p.waitForSelector('#mismatch');
+  await click('.c2-nav .project');await p.waitForSelector('[data-pin]');
   assert.match(p.url(),/#tester$/);assert.equal(await p.inputValue('#request'),'01 03 00 00 00 03 05 CB');
   await click('#send');assert.match(await text('#response'),/01 03 06 00 FA 02 BC 00 06 B9 3F/);await check(/6.25/);
   await p.fill('#ph','625');await click('#send');await check(/complete/);assert.match(await text('#dashboard'),/6.25/);

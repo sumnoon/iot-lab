@@ -53,7 +53,7 @@
  }
  function reset(){
   i=Math.max(0,ids.indexOf(location.hash.slice(1)));menu.value=ids[i];seen=new Set();done=false;
-  $('#back').href='class2.html#'+(pract[i-6]?.[3]||ids[i]);
+  $('#back').href='class2.html#'+(pract[i-6]?.[3]||ids[i]);$('#back').hidden=false;
   $('#number').textContent=i<6?'Lesson '+(i+1)+' of 6 · Practice':'Trainer practical '+(i-5)+' of 4';
   $('#task').textContent=tasks[i][0];$('#help').textContent=tasks[i][1];
   document.title=tasks[i][0]+' · Class 2 practice';
