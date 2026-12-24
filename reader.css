@@ -91,3 +91,8 @@ a.back-book{color:#a5cfff;text-transform:none;letter-spacing:0;font-size:14px;fo
  .study-work th,.study-work td{padding:4px 0;border:none;font-size:14px}
  .study-work td:before{content:attr(data-key) " · ";color:var(--guide);font-weight:600}
 }
+
+.pin-demos{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:16px 0;padding:14px 0;border-block:1px solid #2b425c;font-size:15px}
+.pin-demos small{flex-basis:100%;font-size:14px;color:#b6c9e0}
+.pin-demos strong{color:#ebf6ff}
+.pin-demos a,.study-page .pin-demos a{color:#92ead9;text-decoration:underline;text-underline-offset:4px}

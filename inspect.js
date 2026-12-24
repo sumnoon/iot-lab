@@ -102,7 +102,7 @@ const Studio=(()=>{
    if(spin||(api.animate&&root.getBoundingClientRect().bottom>0&&root.getBoundingClientRect().top<innerHeight))queue()
   }
   root.addEventListener('click',e=>{let b=e.target.closest('[data-cam]');if(b)cmd(b.dataset.cam)});
-  slider.oninput=()=>move(+slider.value,tilt);
+  if(slider)slider.oninput=()=>move(+slider.value,tilt);
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onwheel=e=>{e.preventDefault();move(yaw,tilt,zoom*Math.exp(-clamp(e.deltaY,-150,150)*.0017))};
   canvas.onkeydown=e=>{

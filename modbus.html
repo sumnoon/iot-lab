@@ -84,30 +84,5 @@
 <p>Use the virtual lab if you have no hardware. It makes no device or network connections. These reference links open external documentation only when chosen.</p>
 <p><a href="https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE" target="_blank" rel="noreferrer">Arduino IDE upload guide ↗</a> · <a href="https://www.modbustester.com/docs.html" target="_blank" rel="noreferrer">Tester guide ↗</a> · <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/serial.html" target="_blank" rel="noreferrer">ESP32 serial ports ↗</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html" target="_blank" rel="noreferrer">Board pins ↗</a> · <a href="https://4-20ma.io/ModbusMaster/class_modbus_master.html" target="_blank" rel="noreferrer">ModbusMaster ↗</a></p></details>
 </main>
-<dialog id="player" aria-labelledby="tr-name">
-<div class="tr-bar"><strong id="tr-name">Arduino in 3D</strong><span id="tr-count"></span><small class="tr-hint">Drag to rotate · Select a component to inspect it</small>
-<button id="tr-input" aria-controls="tr-options" aria-expanded="false">Experiment</button>
-<button id="tr-exit" aria-label="Close 3D player">✕</button></div>
-<form hidden id="tr-options">
-<label>Water °C <output id="tr-deg"></output><input id="tr-temp" type="range" min="150" max="350"></label>
-<label>pH <output id="tr-acid"></output><input id="tr-ph" type="range" min="0" max="1400"></label>
-<label><input id="tr-fault" type="checkbox"> <span id="tr-fault-label"></span></label>
-<label><input id="tr-block" type="checkbox"> Block pipe</label>
-<button id="tr-rerun" type="submit">Run with changes</button>
-<small>Changes apply to this walkthrough only.</small>
-</form>
-<div id="tr-stage">
-<canvas aria-label="Rotatable 3D view from PowerHud through the ESP32 to the pump"></canvas>
-<div class="tr-tags"></div><span class="tr-dot"></span><b class="tr-value"></b>
-<div class="tr-view"><button id="tr-wide">Overview</button><button id="tr-focus">Focus</button><button id="tr-out" aria-label="Zoom out">−</button><button id="tr-in" aria-label="Zoom in">+</button></div>
-</div>
-<section id="tr-copy" aria-live="polite" aria-atomic="true">
-<div class="tr-code"><span id="tr-line"></span><code id="tr-code"></code></div>
-<h2 id="tr-title"></h2><p id="tr-note"></p><div id="tr-bytes"></div>
-</section>
-<div class="tr-nav"><input type="range" id="tr-seek" min="1" aria-label="Execution step">
-<button id="tr-first" aria-label="Restart walkthrough">↺</button>
-<button id="tr-back">Back</button><button id="tr-play">Play</button><button id="tr-next">Next</button>
-<select id="tr-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
-</dialog>
+
 </body></html>

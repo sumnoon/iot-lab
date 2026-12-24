@@ -5,12 +5,19 @@ const StudyGuide=(()=>{
  const lesson=i=>i<7?'class1.html#lesson-'+(i+1):'trainer.html#'+chapters[i].id;
  const book=i=>'handbook.html#'+chapters[i].id;
  const number=i=>String(i+1).padStart(2,'0');
+ function demos(standalone=false){
+  const examples=[['blink','Blink an LED'],['trace','Switch and LED'],['climate','Sensors, fan and valve']];
+  const target=standalone?'':' target="_blank" rel="noopener"';
+  const links=examples.map(([id,title])=>`<a href="class1.html#lesson-4/object-1/sketch/${id}"${target}>${title}${standalone?'':' ↗'}</a>`).join('');
+  return '<div class="pin-demos"><strong>Follow the code in 3D</strong>'+links+'<small>Practice simulations · Blink follows the PDF wiring on GPIO 4. The other two examples extend the lesson.</small></div>'
+ }
  function article(i,standalone){
   const c=chapters[i], [caption,cols,rows]=c.worked;
   return `<article class="study-text ${i>6?'study-trainer':''}">
   <div class="study-meta"><b>${badge(i)}</b> <span>${i>6?'Related ':''}PDF p${c.pages.length===1?'':'p'}. ${c.pages}</span>${standalone?'<a class="practice-link" href="'+lesson(i)+'">Open practice →</a>':''}</div>
   ${standalone?'<h1>'+c.title+'</h1>':''}
   <p class="study-lead">${c.lead}</p>
+  ${i===3?demos(standalone):''}
   <div class="walk-slot"></div>
   ${c.sections.map(([title,...paragraphs],j)=>`<section class="walk-section"><h3><span>${number(j)}</span> ${title}</h3><button data-demonstrate="${j}">Show in 3D ↑</button>${paragraphs.map(p=>'<p>'+p+'</p>').join('')}</section>`).join('')}
   <div class="study-work"><small>Worked example</small><table><caption>${caption}</caption><thead><tr>${cols.map(v=>'<th scope="col">'+v+'</th>').join('')}</tr></thead>
@@ -79,5 +86,5 @@ const StudyGuide=(()=>{
   draw();window.addEventListener('hashchange',draw)
  }
  if($('#handbook'))start();
- return {mount,book}
+ return {mount,book,demos}
 })();

@@ -5,10 +5,10 @@ function sketchEditor(root,lab){
  launch.title='Arduino sketch (C)';launch.textContent='</> Code';
  drawer.setAttribute('aria-label','Arduino editor');
  drawer.innerHTML=`
- <div class="sk-head"><strong>Arduino</strong><span>Local simulation</span><button id="skClose" aria-label="Hide code (Esc)" title="Hide code">${Studio.svg(Studio.path.close)}</button></div>
+ <div class="sk-head"><strong>Arduino</strong><button id="skWatch">▶ Follow in 3D</button><button id="skClose" aria-label="Hide code (Esc)" title="Hide code">${Studio.svg(Studio.path.close)}</button></div>
  <div class="sk-tools"><button id="skRun" title="Ctrl + Enter">▶ Run</button><button id="skReset" title="Regenerate the wiring example">Reset</button><button id="skUndo" hidden>Restore edits</button><button id="skHelp" aria-expanded="false" title="Supported code">Help</button></div>
  <div id="skInfo" role="status"></div>
- <div id="skGuide" hidden><b>Arduino subset</b> · Edit the sketch and press Ctrl + Enter. Use constants, numeric variables, arithmetic, comparisons, if / else, setup(), loop(), millis() and delay().<br><br>Use pinMode, digitalRead, digitalWrite, analogRead, analogWrite, map, constrain, Serial.print and Serial.println. This lab models Wire and Adafruit_SHT31. It uses simplified numeric precision and timing. Other libraries and arbitrary C++ require a full toolchain.<br><br>Moving a wire updates its pin. Adding or removing a module regenerates the example. Restore edits retrieves your last custom draft. Press C on the board to reopen.</div>
+ <div id="skGuide" hidden><b>Follow in 3D</b> stops live operation and replays one simulated setup and loop with your wiring and sketch. Experiment adjusts playback inputs only.<br><br><b>Arduino subset</b> · Edit the sketch and press Ctrl + Enter. Use constants, numeric variables, arithmetic, comparisons, if / else, setup(), loop(), millis() and delay().<br><br>Use pinMode, digitalRead, digitalWrite, analogRead, analogWrite, map, constrain, Serial.print and Serial.println. This lab models Wire and Adafruit_SHT31. It uses simplified numeric precision and timing. Other libraries and arbitrary C++ require a full toolchain.<br><br>Moving a wire updates its pin. Adding or removing a module regenerates the example. Restore edits retrieves your last custom draft. Press C on the board to reopen.</div>
  <div class="sk-work"><div class="sk-lines" aria-hidden="true"></div><pre id="skPaint" aria-hidden="true"></pre><textarea id="skCode" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Editable Arduino sketch"></textarea></div>
  <div id="skInputs"></div>
  <div class="sk-monitor"><div><b>Serial monitor</b><button id="skClear">Clear</button></div><pre id="skSerial" tabindex="0"></pre></div>`;
@@ -111,7 +111,7 @@ function sketchEditor(root,lab){
   structure=key;defaults=next;generated=t;
   incomplete=!parts.length||parts.some(q=>q.missing);
   report=parts.length?parts.filter(q=>q.missing).map(q=>q.title+' needs '+q.missing).join(' · '):'Choose a pin and connect a device first.';
-  btn.disabled=incomplete;state();updateInputs();
+  get('#skWatch').disabled=btn.disabled=incomplete;state();updateInputs();
   if(wasEdited&&!incomplete&&editor.value===defaults&&backup)status('Wiring updated · Previous edits saved')
  }
  function stop(){
@@ -162,7 +162,18 @@ function sketchEditor(root,lab){
   requestAnimationFrame(syncScroll)
  }
  function mount(){launch.hidden=false;if(!generated)sync()}
- function leave(){stop();if(!drawer.hidden)hide();launch.hidden=true}
+ function leave(){player.close();stop();if(!drawer.hidden)hide();launch.hidden=true}
+ const board=PinTrace(lab,editor,err=>status(err.message,'error'));
+ const player=SketchPlayer({stop,board});
+ get('#skWatch').onclick=player.open;
+ function walk(mode){
+  if(mode==='climate'){
+   setCode(defaults.replace('analogWrite(fanPin, 153);','float waterC = sht.readTemperature();\n  analogWrite(fanPin, waterC > 30 ? 230 : 64);')
+    .replace('digitalWrite(valvePin, LOW);','int pressure = analogRead(analogPin);\n  digitalWrite(valvePin, pressure < 1900 ? HIGH : LOW);'));
+   state()
+  }
+  player.open()
+ }
  launch.onclick=open;get('#skClose').onclick=hide;btn.onclick=run;
  get('#skReset').onclick=()=>{stop();if(editor.value!==defaults)saveDraft();setCode(defaults);state()};
  get('#skUndo').onclick=()=>{stop();const current=editor.value;setCode(backup);backup=current;state()};
@@ -179,5 +190,5 @@ function sketchEditor(root,lab){
    e.stopPropagation();open()
   }
  },true);
- return {sync,open,hide,mount,leave,updateInputs,get visible(){return !drawer.hidden},get running(){return running},output}
+ return {sync,open,hide,mount,leave,walk,updateInputs,get visible(){return !drawer.hidden},get running(){return running},output}
 }

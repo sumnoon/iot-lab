@@ -64,3 +64,30 @@ body:has(#player[open]){overflow:hidden}
  #player button,#player select{font-size:12px;padding:6px 8px}
  .tr-view{top:5px;left:5px}
 }
+
+#objectOnly #sketchPanel #skWatch{background:#123f40;color:#8bf4dc;border-color:#376e6d;font-weight:650}
+#player.pin-player{--mint:#86ead5;border:0;border-radius:0;box-sizing:border-box;font:16px/1.45 "Segoe UI",Arial,sans-serif;text-align:left}
+.pin-player [hidden]{display:none!important}
+.pin-player #tr-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.pin-player #tr-stage canvas:active{cursor:grabbing}
+.pin-player #tr-exit{margin-left:auto}
+.pin-player #tr-input:not([hidden])+#tr-exit{margin-left:0}
+.pin-player #tr-options:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.pin-player #tr-options label{font-size:14px;color:#c4d9ef}
+.pin-player #tr-options input[type=range]{display:block;margin:6px 0;width:100%;accent-color:var(--mint)}
+.pin-player #tr-options input[type=checkbox]{margin-left:12px;vertical-align:middle}
+.pin-player #tr-seek{width:auto;accent-color:var(--mint)}
+.pin-player .tr-nav,.pin-player .tr-view,.pin-player .tr-bar{box-sizing:border-box}
+.pin-player .tr-hint,.pin-player small{color:#b6c9e0;font-size:14px}
+.pin-player #tr-copy{box-sizing:border-box;margin:0 auto;background:none;border:0}
+.pin-player #tr-note{margin:0}
+.pin-player #tr-title{line-height:1.2}
+.pin-player #tr-code{background:none;padding:0;min-width:0}
+.pin-player #tr-stage .tr-tags button{display:block;line-height:1.2;min-height:0}
+.pin-player #tr-stage .tr-tags button:active{transform:translate(-50%,-50%)}
+@media(max-width:650px){
+ #player.pin-player .tr-bar{font-size:14px}
+ #player.pin-player button,#player.pin-player select{min-height:0;min-width:0}
+ .pin-player .tr-code{flex-direction:column;align-items:flex-start;gap:2px}
+ .pin-player .tr-nav #tr-seek{flex-basis:100%}
+}

@@ -132,7 +132,7 @@ const ArduinoLab=(()=>{
    }
    if(name==='Serial.begin')return 0;
    if(name==='Serial.print'||name==='Serial.println'){io.print(String(p??'')+(name==='Serial.println'?'\n':''));return 0}
-   if(name==='millis')return Math.floor(performance.now()-start);
+   if(name==='millis')return io.now?io.now():Math.floor(performance.now()-start);
    if(name==='map'){if(v===a)fail('map needs a nonzero input range.');return Math.trunc((p-v)*(c-b)/(a-v))+b}
    if(name==='constrain')return Math.min(a,Math.max(v,p));
    if(['min','max','abs','round'].includes(name))return Math[name](...args);
@@ -172,7 +172,7 @@ const ArduinoLab=(()=>{
    fail('Check the input type and pinMode for GPIO '+p+'.')
   }
 
-  let calls,comparisons;
+  let calls,comparisons,phase='Start';
   function calc(n){
    switch(n.kind){
     case 'literal':return n.value;
@@ -199,7 +199,7 @@ const ArduinoLab=(()=>{
     scopes.push(new Map());for(const item of n.list)yield* execute(item);scopes.pop();return
    }
    if(io.trace){calls=[];comparisons=[]}
-   const emit=value=>io.trace?.({line:n.line,kind:n.kind,name:n.name,type:n.type,value,calls,comparisons});
+   const emit=value=>io.trace?.({line:n.line,phase,kind:n.kind,isDelay:n.kind==='expr'&&n.value.s==='delay',name:n.name,type:n.type,value,calls,comparisons});
    if(n.kind==='if'){
     const test=!!calc(n.cond);emit(test);
     const branch=test?n.yes:n.no;if(branch)yield* execute(branch)
@@ -217,8 +217,9 @@ const ArduinoLab=(()=>{
   }
   return (function*(){
    for(const d of prog.globals)yield* execute(d);
-   yield* execute(prog.setup);
-   while(true){yield* execute(prog.loop);yield io.modbus?null:0}
+   phase='setup()';yield* execute(prog.setup);
+   phase='loop()';
+   while(true){yield* execute(prog.loop);yield io.modbus||io.trace?null:0}
   })()
  }
  return {machine}

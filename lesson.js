@@ -247,6 +247,7 @@ function actuators(){
 }
 function arduino(){
  lab.innerHTML=`<div class="grid stage split"><div class="illustration"><div class="lamp"><span class="led"></span><span id="state"></span></div><button id="board">${icon('cube')}Board photo angles</button></div><div><pre id="code"></pre><div class="row" style="margin-top:14px"><button class="primary" id="step">Step forward ${icon('next',16)}</button><button id="run">Run</button><button id="reset" class="square" aria-label="Reset sketch">${icon('reset',17)}</button></div></div></div><div class="detail"><div class="tile">${icon('chip',25)}</div><div class="copy" aria-live="polite"></div></div>`;
+ lab.insertAdjacentHTML('beforeend',StudyGuide.demos());
  const lines=['const int ledPin = 4;','void setup() {','  pinMode(ledPin, OUTPUT);','}','void loop() {','  digitalWrite(ledPin, HIGH);','  delay(500);','  digitalWrite(ledPin, LOW);','  delay(500);','}'];
  let pos=0;const steps=[0,2,5,6,7,8],msgs=['The example uses GPIO 4. Step through setup() once, then watch loop() repeat.','pinMode configures GPIO 4 as a digital output once after startup.','HIGH lights the external LED.','The output stays HIGH for 500 milliseconds.','LOW turns the LED off.','The LED stays off for 500 milliseconds. The next instruction returns to the start of loop().'];
  function paint(){
@@ -338,8 +339,8 @@ function applications(){
  bind(draw);bind(i=>{online=!i;update()},'network');draw(0);
  supp.innerHTML=more('Trainer notes · Data centres, buildings and SCADA',trainer('A data centre might monitor battery banks, generator status, storage, cooling and fire alarms. Treat alarm monitoring as observation. Dedicated safety systems retain their own functions. The notes do not specify the storage type.')+trainer('SNMP supports network equipment monitoring and management. BACnet/IP supports building automation over IP. The possible KNX or CAN reference is unresolved.')+trainer('SCADA means supervisory control and data acquisition. In Ignition, the Gateway runs central services. Perspective provides browser sessions and Vision provides desktop clients. Edge is a lightweight field edition. The generic IoT gateway in Figure 1 is not identified as an Ignition product.'))
 }
-const entry=location.hash.match(/^#lesson-([1-7])(?:\/object-([1-5]))?(?:\/pin-(\d+)(\/manual)?)?(\/sketch)?$/);
+const entry=location.hash.match(/^#lesson-([1-7])(?:\/object-([1-5]))?(?:\/pin-(\d+)(\/manual)?)?(\/sketch(?:\/(trace|blink|climate))?)?$/);
 show(entry?Number(entry[1])-1:0,false);
 if(entry?.[2])pdfView.isolate(+entry[2]-1);
-if(entry?.[5]&&PinLab.active)PinLab.example();
+if(entry?.[5]&&PinLab.active)PinLab.example(entry[6]);
 if(entry?.[3]&&PinLab.active){PinLab.openPin(+entry[3]);if(entry[4])PinLab.place()}

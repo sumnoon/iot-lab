@@ -142,6 +142,7 @@ const PinLab=(()=>{
    return from.map((v,j)=>u*u*u*v+3*u*u*t*a[j]+3*u*t*t*b[j]+t*t*t*to[j])
   });
   m.tube(points,.035,color,8);
+  if(m.leads)m.leads.push({from,to,points});
   for(let p of [from,to])box(p[0],p[1]+.067,p[2],.128,.216,.128,color,.015)
  }
  // Each terminal keeps its assigned function separate from the actual lead.
@@ -226,19 +227,34 @@ const PinLab=(()=>{
 
  const $=s=>root.querySelector(s);
  let panel,tip,locator,launch,projected=[],paintQueued=0,previous=-1;
- function construct(){
+function construct(list=circuits,spot=null){
   const old=m;
   try{
    if(!base){m=new Mesh();board();base=m}
    m=new Mesh();m.data=base.data.slice();m.groups=base.groups.slice();m.primitives=base.primitives.slice();m.motion=[];
-   circuits.forEach(addOn);
+   if(spot)m.leads=[];
+   list.forEach(addOn);
+   if(spot){
+    const {x,z,w,d,pin}=spot;
+    const accent='68ffde';
+    for(const a of [-1,1])for(const b of [-1,1]){
+     const u=x+a*w/2,v=z+b*d/2;
+     box(u,.19,v-b*.195,.05,.058,.43,accent,.02);
+     box(u-a*.195,.19,v,.43,.058,.05,accent,.02)
+    }
+    if(pin!=null){
+     const p=pins[pin];
+     const ring=Array.from({length:25},(_,j)=>[p.x+.16*Math.cos(j*TAU/24),.42,p.z+.16*Math.sin(j*TAU/24)]);
+     m.tube(ring,.03,'ffe37e')
+    }
+   }
    for(let p of pins){
-    const c=attached(p.id);
-    if(p.id!==selected&&!c?.ports.some(t=>t.pin===p.id))continue;
-    const co=p.id===selected?blue:spec(c).color;
+    const c=list.find(v=>v.pin===p.id||v.scl===p.id),chosen=spot?spot.pin:selected;
+    if(p.id!==chosen&&!c?.ports.some(t=>t.pin===p.id))continue;
+    const co=p.id===chosen?blue:spec(c).color;
     group(p.id,()=>{
      rod([p.x,.143,p.z],[p.x,.209,p.z],.115,co,16);
-     if(p.id===selected)rod([p.x,-.539,p.z],[p.x,-.471,p.z],.11,co,12)
+     if(p.id===chosen)rod([p.x,-.539,p.z],[p.x,-.471,p.z],.11,co,12)
     })
    }
    m.freeze();
@@ -250,17 +266,9 @@ const PinLab=(()=>{
    return m
   }finally{m=old}
  }
- function refresh(reset=false){
-  if(!active)return;
-  if(paintQueued){cancelAnimationFrame(paintQueued);paintQueued=0}
-  mesh=construct();
-  const t0=performance.now();
-  cam.animate=null;
-  if(mesh.motion.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const a=mesh.motion;
-   cam.animate=t=>{
-    for(let item of a){
-     const ang=(t-t0)*.001*item.speed,cs=Math.cos(ang),sn=Math.sin(ang);
+ function rotateFans(mesh,elapsed){
+    for(let item of mesh.motion){
+     const ang=elapsed*.001*item.speed,cs=Math.cos(ang),sn=Math.sin(ang);
      for(let i=item.start;i<item.end;i+=9)for(let offset of [0,3]){
       const x0=offset?0:item.at[0],z0=offset?0:item.at[2],k=i+offset-item.start;
       const x=item.original[k]-x0,z=item.original[k+2]-z0;
@@ -268,6 +276,16 @@ const PinLab=(()=>{
      }
     }
     mesh.changed=true
+ }
+ function refresh(reset=false){
+  if(!active)return;
+  if(paintQueued){cancelAnimationFrame(paintQueued);paintQueued=0}
+  mesh=construct();
+  const t0=performance.now();
+  cam.animate=null;
+  if(mesh.motion.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   cam.animate=t=>{
+    rotateFans(mesh,t-t0)
    }
   }
   cam.set(mesh,reset?[7,67]:null)
@@ -555,6 +573,7 @@ const PinLab=(()=>{
   locator=el('div','pinMark');locator.hidden=true;
   launch=el('button','pinPick','float');launch.textContent='Pins & wiring';launch.hidden=true;launch.setAttribute('aria-controls','pinPanel');
   sketch=sketchEditor(root,{
+   construct,rotateFans,pins,spec,
    parts:()=>circuits.map(c=>({c,key:c.key,title:spec(c).name,gpio:pins[c.pin].n,clock:pins[c.scl]?.n,
     missing:remaining(c).map(t=>t.name).join(', ')})),
    layout:()=>{renderPanel();cam.refresh()},clearPin:()=>choose(-1),notify:message,dragging:()=>held||armed,
@@ -641,13 +660,19 @@ const PinLab=(()=>{
   }
   return true
  }
- function example(){
+ function example(mode){
   if(!active)return;
   if(!circuits.length){
-   choose(find(4).id);device='led';linkDevice();
-   choose(find(1).id);device='switch';linkDevice();circuits.at(-1).val=1
+   if(mode==='climate'){
+    for(const [gpio,key] of [[8,'sht'],[1,'fan'],[5,'adc'],[2,'valve']]){
+     choose(find(gpio).id);device=key;nextClock();linkDevice()
+    }
+   }else{
+    choose(find(4).id);device='led';linkDevice();
+    if(mode!=='blink'){choose(find(1).id);device='switch';linkDevice();circuits.at(-1).val=1}
+   }
   }
-  sketch.open()
+  sketch.open();if(mode)sketch.walk(mode)
  }
  return {mount,leave,select,example,place(){if(active&&selected>=0)linkDevice(true)},forExplode(){return {groups:[{start:0,end:base.data.length}],data:base.data,primitives:base.primitives}},get active(){return active},openPin(n){if(active)choose(find(n)?.id??3)}}
 })();

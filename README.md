@@ -10,7 +10,11 @@ Learn the Internet of Things by changing a room’s temperature, wiring a simula
 
 [All classes](index.html) is the home page. Start with [the Class 1 handbook](handbook.html) for IoT foundations and continue to [the Class 2 handbook](class2.html) for Modbus. In either handbook, choose **Open practice** for the matching simulator. Use **Back to handbook** to return to that topic. The [Class 2 simulator](modbus.html) models a serial sensor and a local gateway. Its wiring and scenarios are teaching examples. There are 13 core lessons. The seven trainer labs in Class 1 are optional. The Class 1 handbook explains its seven core lessons and seven labs in depth. Class 2 has its own plan, six walkthroughs, practice and checks. Progress stays in the open lesson page.
 
-### Watch the sketch run in 3D
+### Class 1 · Step through your circuit
+
+Open [Blink](https://sumnoon.github.io/iot-lab/class1.html#lesson-4/object-1/sketch/blink), [Float switch and LED](https://sumnoon.github.io/iot-lab/class1.html#lesson-4/object-1/sketch/trace) or [Temperature, pressure, fan and valve](https://sumnoon.github.io/iot-lab/class1.html#lesson-4/object-1/sketch/climate). In a custom circuit, complete the wiring, open **Code** and choose **Follow in 3D**. This stops live simulation and replays the current sketch from startup through one loop. Use **Experiment** to change input readings temporarily. Return to the editor to change the program. The examples use the Class 1 simulator’s ESP32-S3 pin layout and simplified components. The combined sensor exercise is a teaching addition.
+
+### Class 2 · Watch the sketch run in 3D
 
 [Open the wired example](https://sumnoon.github.io/iot-lab/modbus.html#control/trace) or choose **Follow this sketch in 3D** in the Class 2 editor. The player records the executed statements in setup and one pass through loop, including the active branch. Back, Next and the timeline replay those steps. Choose Experiment to try different readings, a bad reply or a blocked pipe without changing the lab. Exit to edit the sketch or use Keep polling for repeated reads. The motion is slowed down for teaching. The PowerHud computer represents the simulated sensor, and the pump and flow indicator illustrate separate hardware.
 
@@ -85,6 +89,9 @@ node pdf-3d-test.cjs
 node wiring-test.cjs
 node manual-test.cjs
 node sketch-test.cjs
+node pin-trace-test.cjs
+node pin-trace-test.cjs --software
+node trace-test.cjs
 ```
 
 The tests exercise the lesson offline and fail on page errors, missing resources and unexpected web requests.
