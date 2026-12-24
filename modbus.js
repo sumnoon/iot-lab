@@ -73,7 +73,7 @@
   $('#value').textContent=(num('ph')/100).toFixed(2);$('#degrees').textContent=(num('temp')/10).toFixed(1)
  }
  function reset(){
-  i=Math.max(0,ids.indexOf(location.hash.slice(1)));menu.value=ids[i];seen=new Set();done=false;
+  i=Math.max(0,ids.indexOf(location.hash.slice(1).split('/')[0]));menu.value=ids[i];seen=new Set();done=false;
   $('#back').href='class2.html#'+(pract[i-6]?.[3]||ids[i]);$('#back').hidden=false;
   $('#number').textContent=i<6?'Lesson '+(i+1)+' of 6 · Practice':'Trainer practical '+(i-5)+' of 4';
   $('#task').textContent=tasks[i][0];$('#help').textContent=tasks[i][1];
@@ -82,7 +82,7 @@
   document.body.dataset.lab=ids[i];
   $('#trainer').hidden=i>=6;$('#trail').hidden=i<6;$('#linkMap').hidden=i!==6&&i!==7;
   [...$('#trail').children].forEach((a,n)=>a.setAttribute('aria-current',n===i-6?'step':'false'));
-  $('#editor').hidden=i===6;$('#predict').hidden=i!==7;$('#advance').hidden=true;$('#result').textContent='';
+  $('#traceDemo').hidden=i===6;$('#editor').hidden=i===6;$('#predict').hidden=i!==7;$('#advance').hidden=true;$('#result').textContent='';
   $('#request').readOnly=i>=6;
   $('#settings label:has(#mode)').hidden=i===7;
   $('#settings').hidden=i===6;
@@ -102,7 +102,8 @@
   guide.start(i);sliders();build();explain(0,false);
   if(i===6){display();status('');$('#next').hidden=true}
   else invalidate(i===7?'Wire the ESP32 to the adapter, then connect the data pair.':i>=8?'Choose Run once to start.':'Ready. Send a request to read the sensor.');
-  window.scrollTo(0,0)
+  window.scrollTo(0,0);
+  if(location.hash.endsWith('/trace')&&i!==6)player.open()
  }
  function reply(data,notes){
   const label=document.createElement('b'),code=document.createElement('code'),info=document.createElement('p');
@@ -111,16 +112,18 @@
  function fail(msg){
   display();status(msg,'warn');scene.say(msg,true)
  }
- function exchange(device,speed,offset,quantity){
+ function exchange(device,speed,offset,quantity,record,inputs){
   const program=device!==undefined;
+  let str=$('#request').value.trim();
   if(program){
    const body=[device,3,...word(offset),...word(quantity)];
-   $('#request').value=tcp()?bytes([0,17,0,0,0,6,...body]):frame(body);
+   str=tcp()?bytes([0,17,0,0,0,6,...body]):frame(body);
+   if(record)record.request=str;else $('#request').value=str;
   }
   const missing=i===7?[...scene.missing('uart'),...scene.missing('pair')]:scene.missing();
   const fail=(message,error=226)=>({error,message});
   if(missing.length)return fail('Missing '+missing.join(', ')+'. Check both ends of each wire.');
-  const str=$('#request').value.trim();
+  if(record)record.sent=true;
   if(!/^[a-f\d]{2}(?:\s+[a-f\d]{2})*$/i.test(str))return fail('Enter two hexadecimal digits per byte with spaces between them, or choose Rebuild.');
   const data=str.split(/\s+/).map(x=>parseInt(x,16)),network=tcp();
   if(data.length!==(network?12:8))return fail('This read needs '+(network?12:8)+' bytes. Choose Rebuild.');
@@ -130,25 +133,25 @@
   if((program?speed:num('rate'))!==9600)return fail('No serial reply. Set '+(program?'Serial2.begin':'the serial speed')+' to 9600 to match the sensor.');
   if(unit!==1)return fail('No reading. This sensor answers as device 1. Check the ID in your program or request.');
   if(fc!==3||!count||count>3)return fail('This simulator reads one to three holding registers using function 03. Choose Rebuild.');
-  const fault=field('fault').checked,tx=data[0]*256+data[1],id=fault?(tx+1)%65536:tx;
-  const values=[num('temp'),num('ph'),6],outOfRange=start+count>3;
+  const fault=inputs?.fault??field('fault').checked,tx=data[0]*256+data[1],id=fault?(tx+1)%65536:tx;
+  const values=[inputs?.temp??num('temp'),inputs?.ph??num('ph'),6],outOfRange=start+count>3;
   const body=outOfRange?[1,0x83,2]:[1,3,count*2,...values.slice(start,start+count).flatMap(word)];
   const result=network?[...word(id),0,0,...word(body.length),...body]:[...body,...checkBytes(body)];
   if(!network&&fault)result[3]^=1;
-  scene.signal();
+  if(record)record.reply=bytes(result);else scene.signal();
   const damaged=network?id!==tx:bytes(checkBytes(result.slice(0,-2)))!==bytes(result.slice(-2));
   if(damaged){
    const reason=network?'Transaction '+bytes(word(id))+' does not match '+bytes(word(tx))+'.':'The reply data changed after the CRC was calculated.';
-   seen.add(network?'id':'crc');reply(result,reason);
+   if(!record){seen.add(network?'id':'crc');reply(result,reason)}
    return fail((network?'Wrong transaction ID. ':'CRC failed. ')+'Reading discarded. Clear the fault and retry.',network?226:227)
   }
-  if(outOfRange){reply(result,'Exception 02 · illegal data address');return fail('Only offsets 0, 1 and 2 exist here. Try a smaller offset or quantity.',2)}
+  if(outOfRange){if(!record)reply(result,'Exception 02 · illegal data address');return fail('Only offsets 0, 1 and 2 exist here. Try a smaller offset or quantity.',2)}
   const raw=[],notes=[],payload=result.slice(network?9:3);
   for(let n=0;n<count;n++){
    const r=start+n,x=payload[n*2]*256+payload[n*2+1];raw[r]=x;
    notes.push(bytes(word(x))+' → '+x+' × '+[0.1,0.01,0.1][r]+' = '+(x/[10,100,10][r]).toFixed(r===1?2:1)+[' °C',' pH',' mV'][r])
   }
-  reply(result,notes.join('\n'));
+  if(!record)reply(result,notes.join('\n'));
   return {raw,network,start,count}
  }
  function present(result,program){
@@ -216,5 +219,8 @@
  menu.onchange=()=>location.hash=menu.value;
  $('#reset').onclick=reset;
  $('#next').onclick=()=>{if(i===9)$('#back').click();else location.hash=ids[i+1]};
- window.addEventListener('hashchange',reset);reset()
+ const player=SketchPlayer({stop,exchange,tcp});
+ $('#watch').onclick=player.open;
+ $('#traceDemo').onclick=player.open;
+ window.addEventListener('hashchange',()=>{player.close(true);reset()});reset()
 })();

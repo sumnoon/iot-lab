@@ -172,6 +172,7 @@ const ArduinoLab=(()=>{
    fail('Check the input type and pinMode for GPIO '+p+'.')
   }
 
+  let calls,comparisons;
   function calc(n){
    switch(n.kind){
     case 'literal':return n.value;
@@ -182,27 +183,37 @@ const ArduinoLab=(()=>{
      const a=calc(n.left);
      if(n.s==='&&')return +(!!a&&!!calc(n.right));
      if(n.s==='||')return +(!!a||!!calc(n.right));
-     return binary(n.s,a,calc(n.right),n.line)
+     const b=calc(n.right),value=binary(n.s,a,b,n.line);
+     if(comparisons&&['>','>=','<','<=','==','!='].includes(n.s))comparisons.push({a,b,op:n.s,value});
+     return value
     }
-    case 'call':return call(n.s,n.args.map(calc),n.line)
+    case 'call':{
+     const args=n.args.map(calc),value=call(n.s,args,n.line);
+     calls?.push({name:n.s,args,value});return value
+    }
    }
   }
+  // Optional instrumentation runs after evaluation, including only the branch actually taken.
   function* execute(n){
    if(n.kind==='block'){
-    scopes.push(new Map());for(const item of n.list)yield* execute(item);scopes.pop()
-   }else if(n.kind==='if'){
-    const branch=calc(n.cond)?n.yes:n.no;if(branch)yield* execute(branch)
+    scopes.push(new Map());for(const item of n.list)yield* execute(item);scopes.pop();return
+   }
+   if(io.trace){calls=[];comparisons=[]}
+   const emit=value=>io.trace?.({line:n.line,kind:n.kind,name:n.name,type:n.type,value,calls,comparisons});
+   if(n.kind==='if'){
+    const test=!!calc(n.cond);emit(test);
+    const branch=test?n.yes:n.no;if(branch)yield* execute(branch)
    }else if(n.kind==='decl'){
     const top=scopes.at(-1);if(top.has(n.name))error(n.line,'Duplicate name '+n.name+'.');
-    top.set(n.name,{...n,value:n.value?convert(n,calc(n.value)):0})
+    top.set(n.name,{...n,value:n.value?convert(n,calc(n.value)):0});emit(top.get(n.name).value)
    }else if(n.kind==='set'){
     const d=lookup(n.name,n.line);if(d.fixed)error(n.line,n.name+' is constant.');
-    const v=calc(n.value);d.value=convert(d,n.op==='='?v:binary(n.op[0],d.value,v,n.line))
+    const v=calc(n.value);d.value=convert(d,n.op==='='?v:binary(n.op[0],d.value,v,n.line));emit(d.value)
    }else if(n.value.s==='delay'){
     const ms=calc(n.value.args[0]);
     if(!Number.isFinite(ms)||ms<0||ms>60000)error(n.line,'Use a delay between 0 and 60000 ms.');
-    yield ms
-   }else calc(n.value)
+    emit(ms);yield ms
+   }else emit(calc(n.value))
   }
   return (function*(){
    for(const d of prog.globals)yield* execute(d);

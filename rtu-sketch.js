@@ -44,12 +44,12 @@ void loop() {
   ['    Serial.print','    digitalWrite','Read the monitor','print keeps writing on the same line. println ends it. The second argument controls decimal places. Change the pH string and run again to see your label.'],
   ['    digitalWrite',null,'Control and repeat','If the water is above limitC, HIGH requests circulation. Otherwise LOW turns it off. A failed read also sets LOW. delay(2000) waits two seconds before asking again. The monitor shows one pass or repeated readings.']
  ];
- function machine(source,exchange,print){
+ function machine(source,exchange,print,trace){
   if(!/^\s*#include\s*<ModbusMaster\.h>/m.test(source))throw Error('Include the library with #include <ModbusMaster.h>.');
   let id,baud,monitor,buffer,pump=false,read;
   const part={key:'relay',gpio:25,c:{}};
   const engine=ArduinoLab.machine(source,[part],{
-   write(_,value){pump=!!value},
+   trace,write(_,value){pump=!!value},
    print(text){if(!monitor)throw Error('Add Serial.begin(115200) in setup().');print(text)},
    modbus(name,args,fail){
     const [a,b,rx,tx]=args;
