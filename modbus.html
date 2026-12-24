@@ -8,14 +8,19 @@
 <link rel="icon" href="data:,"><link rel="stylesheet" href="modbus.css">
 <script defer src="orbit.js"></script><script defer src="models.js"></script>
 <script defer src="class2-models.js"></script><script defer src="class2-data.js"></script><script defer src="modbus-frame.js"></script>
+<script defer src="arduino.js"></script><script defer src="rtu-sketch.js"></script><script defer src="tester-guide.js"></script>
 <script defer src="modbus-scene.js"></script><script defer src="modbus.js"></script>
 </head>
 <body>
 <header><a id="back" hidden href="class2.html">← Back to handbook</a><b>Class 2 practice</b><a href="index.html">All classes</a></header>
 <main>
 <div class="heading"><h1>Modbus simulator</h1><a href="#tester" id="trainer">Trainer practical · 4 steps →</a><select id="mission" aria-label="Practice lesson"></select></div>
+<nav id="trail" aria-label="Trainer practical" hidden>
+<a href="#tester">1 · Set up PowerHud</a><a href="#esp32">2 · Wire &amp; read</a><a href="#control">3 · Edit the sketch</a><a href="#project">4 · Test the farm</a>
+</nav>
 <div class="layout">
 <section class="desk">
+<div id="linkMap" hidden><span>ESP32 <small>Asks for data</small></span><b>⇄</b><span>RS-485 <small>Two adapters</small></span><b>⇄</b><span>PowerHud <small>Answers as sensor</small></span></div>
 <div id="scene">
 <div id="tools"><button id="switch" aria-pressed="false">View farm</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="home">Reset view</button><button id="focus" aria-pressed="false">Full screen</button></div>
 <div id="stage"><canvas aria-label="Rotatable controller and pH sensor"></canvas><svg id="lead" aria-hidden="true"><line/></svg><div id="pins"></div><span id="pulse" hidden></span></div>
@@ -27,6 +32,7 @@
 <section class="control">
 <div class="row"><span id="number"></span><button id="reset">Reset lesson</button></div>
 <h2 id="task"></h2><p id="help"></p>
+<div id="guide"></div>
 <div id="programArea"></div>
 <form id="settings">
 <label>Route<select id="mode"><option value="rtu">Serial RTU</option><option value="tcp">TCP via gateway</option></select></label>
@@ -38,12 +44,20 @@
 <label class="wide fault"><input type="checkbox" id="fault"><span id="faultName"></span></label>
 <label class="wide fault" id="pipe"><input form="settings" type="checkbox" id="block">Block the pipe</label>
 </form>
-<details id="editor"><summary>Program the ESP32</summary>
-<p>Read <b>(device, offset, count)</b>. Convert counts to °C. Switch the pump when the comparison is true.</p>
-<textarea id="code" aria-label="Practice program" rows="3" spellcheck="false"></textarea>
-<button id="run">Run program</button> <button id="restore">Reset code</button>
-<small>Practice language · Use &gt;, &lt;, &gt;= or &lt;=. The pump rule is illustrative.</small></details>
-<button id="send">Send request →</button><small>Uses the message log and default rule (above 24 °C). Choose Run program for your own rule.</small>
+<details id="editor"><summary>Arduino sketch · ESP32</summary>
+<p>Run once reads a single sample. Keep polling repeats the read until you stop it. This browser simulates the supported Arduino instructions locally. <b>Save .ino</b> keeps your edits for Arduino IDE.</p>
+<div id="explanation"><div class="row"><b id="stepTitle"></b><button id="earlier" aria-label="Previous code step">←</button><button id="later" aria-label="Next code step">→</button></div>
+<p id="stepNote"></p></div>
+<textarea id="code" aria-label="Arduino sketch" wrap="off" rows="11" spellcheck="false"></textarea>
+<div class="actions"><button id="run">Run once</button><button id="repeat">Keep polling</button><button id="download">Save .ino</button><button id="restore">Reset code</button></div>
+<p id="runNote"></p>
+<div class="row"><b>Serial Monitor · 115200</b><button id="wipe">Clear</button></div><pre id="serial" tabindex="0" aria-label="Serial Monitor"></pre>
+<div id="predict" hidden>
+<b>Try a second reading</b><p>Choose Keep polling. Predict the reading if you change the tester’s offset 1 to 700, then select an answer to try it.</p>
+<div class="choices"><button>0.70</button><button>7.00</button><button>70.00</button></div><p id="result" role="status"></p></div>
+<a id="advance" hidden></a>
+<small>Uses Modbus RTU. For TCP practice the browser adds a separate gateway and client. The sketch contains no network code.</small></details>
+<button id="send">Send request →</button><small>Uses the message log and default rule (above 24 °C). Choose Run once in the sketch for your own rule.</small>
 <div id="feedback"><div id="status" role="status"></div>
 <button id="next" hidden>Next lesson →</button></div>
 </section>
@@ -53,9 +67,17 @@
 <small id="format"></small><div id="response">Reply pending</div>
 </section>
 </div>
-<details><summary>What is being simulated?</summary>
-<p>The trainer’s plan uses PowerHud Modbus Tester and real devices in class. Here, the sliders simulate a sensor’s register values. The program is a small local interpreter, not Arduino firmware. Changing settings rebuilds the request. A new reading is needed after each change.</p>
-<p>The reading and register scales follow Class 2, pages 13–15. This practice setup adds a controller with a built-in RS-485 interface, a matching sensor supply and a simulated network client. Nothing connects to a real network. The devices use address 1, 9600 bit/s and 8N1.</p>
-<p>A and B carry serial data on one pair. The two other terminals supply power to this model. RS-485 arrangements and terminal names vary. These symbols are not a physical pinout. The simulator omits termination, bias and electrical protection.</p>
-<p>In TCP mode the client contacts the local gateway, which polls the serial sensor. Only the client-side TCP messages appear in the log. The practice client uses transaction ID 0011. The editor accepts a single read of one to three holding registers (function 03). Rebuild restores the request from the settings.</p></details>
+<details id="hardware"><summary>From simulation to the classroom · hardware and Arduino IDE</summary>
+<ol>
+<li><b>Check your parts.</b> The example assumes a classic ESP32-WROOM development board, a 3.3 V powered UART-to-RS-485 module with automatic direction and a USB-to-RS-485 adapter on the PC. Confirm voltage, pin functions, isolation, signal reference and termination in your manuals before wiring. Power down before changing wires. Never put A/B or 5 V logic on ESP32 pins.</li>
+<li><b>Wire the logic side.</b> Use 3V3 to VCC and GND to GND on the specified module. GPIO 17 sends to its input, GPIO 16 receives from its output. A module with manual DE and RE pins needs different code and wiring.</li>
+<li><b>Wire the bus.</b> Connect the adapters’ data pair by matching polarity using both manuals. Names can vary. USB powers the PC adapter. The separate V+ and 0V in the farm exercise represent a supply rated for the actual sensor. Follow its manual for power, reference and scaling. Never drive a pump directly from a GPIO. Leave GPIO 25 disconnected for this reading exercise.</li>
+<li><b>Identify both ports.</b> In Windows Device Manager, check Ports (COM &amp; LPT) as each USB device is connected. The USB-to-RS-485 port belongs to the tester. The ESP32 USB port is for uploading and the Serial Monitor. The lesson’s COM numbers are examples.</li>
+<li><b>Start the tester.</b> Follow <a href="#tester">Set up PowerHud</a>. Use a version with File → New Slave Simulator. An older poller-only version cannot answer the sketch. Avoid running a second client on this pair.</li>
+<li><b>Prepare Arduino IDE.</b> On a prepared lab computer check Boards Manager for esp32 by Espressif Systems and Library Manager for ModbusMaster by Doc Walker. If either is missing, ask the instructor to prepare the lab machine. Choose the matching board and ESP32 USB port. Save the .ino here and open it in Arduino IDE. Allow the IDE to put the sketch in its own matching folder.</li>
+<li><b>Verify, then upload</b> to the lab board. Open Serial Monitor at 115200. Look for 25.0 °C, pH 6.25 and 0.6 mV with the example values. Edit offset 1 in the tester to 700. The next read should show 7.00. The sensor bus stays at 9600.</li>
+<li><b>Try a real sensor only with its manual.</b> Stop the tester and disconnect the PC adapter from the bus before substituting the powered instrument. Confirm ID, serial settings, function, offsets, units and scales. The register map here follows Class 2 pages 13–15. The pump rule and wiring scenarios are teaching additions.</li>
+</ol>
+<p>Use the virtual lab if you have no hardware. It makes no device or network connections. These reference links open external documentation only when chosen.</p>
+<p><a href="https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE" target="_blank" rel="noreferrer">Arduino IDE upload guide ↗</a> · <a href="https://www.modbustester.com/docs.html" target="_blank" rel="noreferrer">Tester guide ↗</a> · <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/serial.html" target="_blank" rel="noreferrer">ESP32 serial ports ↗</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html" target="_blank" rel="noreferrer">Board pins ↗</a> · <a href="https://4-20ma.io/ModbusMaster/class_modbus_master.html" target="_blank" rel="noreferrer">ModbusMaster ↗</a></p></details>
 </main></body></html>

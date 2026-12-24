@@ -11,9 +11,9 @@ const ArduinoLab=(()=>{
  const types=['int','long','bool','float','double','byte','uint8_t','uint16_t','uint32_t','Adafruit_SHT31'];
  const prec=new Map(['||','&&','== !=','< > <= >=','+ -','* / %'].flatMap((s,i)=>s.split(' ').map(x=>[x,i+1])));
  function error(line,msg){throw new Error('Line '+line+' · '+msg)}
- function parse(text){
+ function parse(text,rtu){
   if(text.length>16000)error(1,'Use a short sketch under 16,000 characters.');
-  const tokens=[],rx=/\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|#include[ \t]*[<"](?:Wire|Adafruit_SHT31)\.h[>"]|"(?:\\.|[^"\\\n])*"|0[xX][\da-fA-F]+|\d+(?:\.\d*)?|\.\d+|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?|==|!=|>=|<=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|./g;
+  const tokens=[],rx=/\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|#include[ \t]*[<"](?:Wire|Adafruit_SHT31|ModbusMaster)\.h[>"]|"(?:\\.|[^"\\\n])*"|0[xX][\da-fA-F]+|\d+(?:\.\d*)?|\.\d+|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?|==|!=|>=|<=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|./g;
   let line=1;
   for(const match of text.matchAll(rx)){
    const s=match[0];
@@ -38,9 +38,10 @@ const ArduinoLab=(()=>{
     if(take('(')){
      const args=[];if(!at(')'))do{args.push(expression())}while(take(','));
      need(')');
-     const n=arities.get(s)??(/\.(readTemperature|readHumidity)$/.test(s)?0:/\.begin$/.test(s)?1:null);
+     const busCall=rtu&&({'Serial2.begin':4,'node.begin':2,'node.readHoldingRegisters':2,'node.getResponseBuffer':1})[s];
+     const n=(busCall||arities.get(s))??(/\.(readTemperature|readHumidity)$/.test(s)?0:/\.begin$/.test(s)?1:null);
      if(n===null)error(line,'Unsupported call “'+s+'”. See the command list.');
-     if(args.length!==n&&!(s==='Serial.println'&&!args.length))error(line,s+' takes '+n+' argument(s).');
+     if(args.length!==n&&!(s==='Serial.println'&&!args.length)&&!(rtu&&/^Serial\.print(ln)?$/.test(s)&&args.length===2))error(line,s+' takes '+n+' argument(s).');
      node={kind:'call',s,line,args}
     }else node={kind:'var',s,line}
    }else bad('Expected an expression near '+(s||'the end')+'.');
@@ -52,7 +53,7 @@ const ArduinoLab=(()=>{
   }
   function declaration(){
    const line=cur().line,fixed=!!take('const'),unsigned=!!take('unsigned');
-   if(!types.includes(cur().s))bad('Unsupported type. Try int, float or bool.');
+   if(!types.includes(cur().s)&&!(rtu&&at('ModbusMaster')))bad('Unsupported type. Try int, float or bool.');
    const type=tokens[i++].s,name=ident(),value=take('=')?expression():null;
    if(fixed&&!value)bad('A constant needs a value.');
    need(';');return {kind:'decl',type,name,value,line,fixed,unsigned}
@@ -91,8 +92,12 @@ const ArduinoLab=(()=>{
   return program
  }
  function machine(source,parts,io){
-  const prog=parse(source),modes=new Map(),sensors=new Map(),start=performance.now();
+  const prog=parse(source,!!io.modbus),modes=new Map(),sensors=new Map(),start=performance.now();
   const scopes=[new Map(Object.entries(constants).map(([key,value])=>[key,{fixed:true,value}]))];
+  if(io.modbus){
+   scopes[0].set('Serial2',{fixed:true,value:'Serial2'});
+   scopes[0].set('SERIAL_8N1',{fixed:true,value:'8N1'})
+  }
   const lookup=(name,l)=>{
    for(let i=scopes.length-1;i>=0;i--)if(scopes[i].has(name))return scopes[i].get(name);
    error(l,'Unknown name “'+name+'”.')
@@ -115,6 +120,16 @@ const ArduinoLab=(()=>{
   let bus=null;
   function call(name,args,l){
    const [p,v,a,b,c]=args,fail=m=>error(l,m);
+   if(io.modbus){
+    if(name==='Serial.begin'||name==='Serial2.begin'||name.startsWith('node.')){
+     if(name.startsWith('node.')&&lookup('node',l).type!=='ModbusMaster')fail('Declare ModbusMaster node before setup().');
+     return io.modbus(name,args,fail)
+    }
+    if((name==='Serial.print'||name==='Serial.println')&&args.length===2){
+     if(!Number.isFinite(p)||!Number.isInteger(v)||v<0||v>6)fail('Use 0 to 6 decimal places.');
+     io.print(p.toFixed(v)+(name==='Serial.println'?'\n':''));return 0
+    }
+   }
    if(name==='Serial.begin')return 0;
    if(name==='Serial.print'||name==='Serial.println'){io.print(String(p??'')+(name==='Serial.println'?'\n':''));return 0}
    if(name==='millis')return Math.floor(performance.now()-start);
@@ -192,7 +207,7 @@ const ArduinoLab=(()=>{
   return (function*(){
    for(const d of prog.globals)yield* execute(d);
    yield* execute(prog.setup);
-   while(true){yield* execute(prog.loop);yield 0}
+   while(true){yield* execute(prog.loop);yield io.modbus?null:0}
   })()
  }
  return {machine}

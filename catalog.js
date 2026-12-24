@@ -27,7 +27,7 @@ const courseCatalog=[
   title:'Modbus and IoT',page:'class2.html',art:'farm',theme:'green',practical:'4 trainer activities',
   summary:'Follow a pH reading from a hydroponic farm to a dashboard. Compare Modbus RTU and TCP, then program a simulated ESP32 to control a pump.',
   tip:'Open a handbook chapter or try the four-part trainer practical below.',
-  resources:[['Trainer practical · 4 steps','modbus.html#tester']],
+  resources:[['PowerHud & Arduino · 4 steps','modbus.html#tester']],
   lessons:[
    ['The hydroponic farm','Trace the path from a sensor to a pump and a screen.','#farm'],
    ['RTU and TCP layers','Compare how a serial cable and a network carry the same question.','#layers'],

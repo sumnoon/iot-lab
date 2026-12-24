@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{color-scheme:dark;font:16px/1.45 "Segoe UI",Arial,sans-serif;background:#09121f;color:#eff6ff;--line:#30445c;--muted:#b6c9e0;--mint:#86ead5}
 body,h1,h2,p{margin:0}
 button,select,input{font:inherit;color:inherit;max-width:100%;border:1px solid var(--line);border-radius:8px;background:#122238;padding:8px 11px;cursor:pointer}
@@ -96,4 +97,71 @@ summary{cursor:pointer}
  #dashboard b{font-size:15px}
  #tools{gap:4px}
  #tools button{font-size:12px;padding:7px 5px}
+}
+
+#trail,#linkMap,.actions,.choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#trail{margin:0 0 19px;gap:3px;border-bottom:1px solid var(--line)}
+#trail a{padding:10px 16px;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+#trail a[aria-current=step]{color:var(--mint);border-color:var(--mint);background:#113238;border-radius:9px 9px 0 0}
+#linkMap{justify-content:space-evenly;text-align:center;color:var(--mint);margin-bottom:15px;font-weight:600}
+#linkMap small{display:block;font-weight:400}
+.control,.desk,.trace,#editor{min-width:0}
+#guide:not(:empty){border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+#guide h3{font-size:20px;line-height:1.3;margin:6px 0}
+#guide p{margin-bottom:12px;line-height:1.55;font-size:15px}
+#guide button,.actions button{font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fields select{display:block;width:100%;margin-top:4px}
+.fields .choices,.fields #grid,.fields label:has(#table){grid-column:1/-1}
+.fields label{font-size:14px;color:#c1d3e9}
+#grid label{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center;gap:6px;margin:6px 0}
+#grid input{width:100%;padding:8px;cursor:text}
+#grid output,#guide .ok{color:var(--mint)}
+#guide .warn{color:#ffca84}
+#guide #hint{margin-top:10px}
+#guide .choices{margin-bottom:12px}
+#guide .hardwareLink{display:block;border:0;background:none;padding:12px 0 0;color:#aad2ff;text-align:left}
+#apply,#continueWire,.choices button[aria-pressed=true]{color:#051b20;background:var(--mint);font-weight:650}
+#continueWire{font-size:14px}
+body[data-lab=tester] :is(.trace,.tools,#editor,#dashboard,#tips,#send,#send+small),
+body:is([data-lab=esp32],[data-lab=control],[data-lab=project]) :is(#send,#send+small,#build,#settings label:has(#offset,#unit,#rate)){display:none}
+body:is([data-lab=esp32],[data-lab=control],[data-lab=project]) #settings{border-top:1px solid var(--line);padding-top:14px}
+#editor{padding:14px 0}
+.desk #editor{padding:16px 19px;background:#101e30;border:1px solid var(--line);border-radius:14px;margin:16px 0 0}
+#editor summary{font-size:17px}
+#editor .actions{margin-bottom:12px}
+#editor .row{gap:5px;font-size:14px}
+#editor .row b{margin-right:auto}
+#editor #explanation{background:#142943;padding:10px 12px;border-radius:8px;margin-bottom:10px}
+#editor #stepNote{margin:5px 0}
+#editor textarea{background:#060f1b;tab-size:2;line-height:1.52;scrollbar-color:#496689 #09121f}
+#editor textarea::selection{background:#1c5278;color:white}
+#serial{background:#071522;border:1px solid var(--line);border-radius:7px;padding:10px;min-height:85px;max-height:150px;overflow:auto;font:15px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#85f4cc}
+#runNote.warn{color:#ffcb71}
+#runNote.ok,#advance{color:var(--mint)}
+#advance{display:block;font-weight:650;margin:12px 0}
+#predict{margin-bottom:14px;background:#102c36;padding:14px;border-radius:10px}
+#predict .choices button{min-width:60px}
+body[data-lab=tester] .pin{pointer-events:none!important}
+#serial:empty:before{content:'Waiting for the sketch…';color:#9eb7d0}
+#hardware li{max-width:85ch;margin:12px 0;font-size:16px}
+#hardware summary{font-size:16px}
+#hardware b{color:#eff6ff}
+@media(min-width:921px){
+ body:has(#trail:not([hidden])) .layout{grid-template-columns:minmax(0,1fr) minmax(360px,35%)}
+ body:has(#trail:not([hidden])) #stage{height:clamp(280px,25vw,365px)}
+}
+@media(max-width:920px){
+ #trail a{font-size:13px;flex:1 0 44%;padding:8px}
+ body:has(#trail:not([hidden])) .control{grid-row:1}
+ #linkMap span{font-size:14px}
+ #linkMap small{font-size:12px;max-width:12ch}
+ .desk #editor{padding:12px}
+}
+@media(max-width:480px){
+ #linkMap{gap:3px}
+ #linkMap small{font-size:11px}
+ #trail a{font-size:12px}
+ #pins .pin{font-size:11px}
+ #hardware ol{padding-left:18px}
 }
